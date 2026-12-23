@@ -363,7 +363,7 @@ const comparisonTable=take(0,'cream delivery',
  pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>IT team and software partner</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
  ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
  pos(86,770,1435,'A local team can help with setup, integration and ongoing support. Agree on the scope with MaiStorage.','small'));
-const priceView=take(0,'coal pricingView',
+const priceView=take(3,'coal pricingView',
  header('Year-one budget &nbsp; / &nbsp; Planning estimate','What would the full rollout cost?')+
  pos(86,223,657,`<div class="rateList">${cap('Phison’s pricing model')}
  ${[['Hardware','One-time purchase. Request a server and storage quote after the load test.'],['Phison HCI','Annual licence per GPU. Ask Phison for the rate and confirm the GPU count.'],['Wren AI, if selected','Excluded from the pilot (RM0). For reporting, request an annual quote per concurrent session.']].map(([k,v],i)=>`<div class="rateItem enter" style="--delay:${i*170}ms"><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>`)+
@@ -385,7 +385,7 @@ const retentionView=take(2,'cream retention',
  pos(84,672,1432,'<strong>280 GB remaining</strong><span>Allow for the operating system, models, logs and growth. Check free space before committing to three years of retention.</span>','gapResult enter','--delay:1640ms')+
  refs('abs')+pos(640,782,875,'Planning example · 2 MB per receipt · 320 GB AI cache excluded','diskNote'));
 
-const valueView=take(1,'coal valueView',
+const valueView=take(0,'coal valueView',
  header('Business case &nbsp; / &nbsp; Illustrative savings','What is the time saved worth?')+
  pos(86,226,652,`<div class="savings">${cap('Monthly review time')}<div class="savingMath">If <b>1,000 of 5,000 claims</b> each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div>
  <p>1,000 × 3 minutes ÷ 60 = 50 hours. Finance can spend that time checking exceptions.</p></div>`)+
@@ -395,7 +395,7 @@ const valueView=take(1,'coal valueView',
  <div class="noCash"><h3>What if overtime stays the same?</h3><p>Finance still gains 50 hours of capacity. The direct cash saving is RM0.</p></div></div>`,'enter','--delay:930ms')+
  pos(85,750,1430,'Even RM18,000 would cover only part of the first-year rollout. Verify overtime and costs before expanding.','takeaway'));
 
-const acceptanceView=take(2,'cream acceptance',
+const acceptanceView=take(1,'cream acceptance',
  header('Acceptance test &nbsp; / &nbsp; Proposed criteria','How will we know the pilot worked?','Agree on the targets with Finance before testing. Compare manual and assisted reviews on the same unseen receipts.')+
  pos(85,268,818,`<div class="passChecks">
  ${row('clock','Less time per claim','Average review time falls below the measured manual baseline, including corrections.',120)}
@@ -410,7 +410,7 @@ const acceptanceView=take(2,'cream acceptance',
 scene('serverTest','Phison’s H200 benchmark','cream',1,vendorView);
 scene('deployment','Deployment and support','cream',2,comparisonTable+partnerView);
 scene('options','Compare the hardware','cream',3,baselineView+specView+benchView);
-scene('sizing','Pilot load and storage','cream',3,pilotSize+storageView+retentionView);
+scene('sizing','Pilot sizing and budget','cream',4,pilotSize+storageView+retentionView+priceView);
 scene('pilot','An eight-week pilot','cream',3,
  header('Pilot plan &nbsp; / &nbsp; Proposed timing','Eight weeks to test the case')+
  pos(86,211,1428,[['01','Weeks 1–2','Measure','Finance labels past claims. Record current review time and errors.'],['02','Weeks 3–6','Run in shadow','Test 1, 5 and 10 users. Compare assisted and manual review on matched receipts. No live payments.'],['03','Weeks 7–8','Decide','Review the results, peak delays and the full quote. Expand, revise or stop.']].map(([n,w,t,d],i)=>`<div class="phase"><div class="phaseHead"><span>${n}</span>${w}</div><h3>${t}</h3><p>${d}</p></div>`).join(''),'phases')+
@@ -418,7 +418,7 @@ scene('pilot','An eight-week pilot','cream',3,
  <div class="measureGrid"><div><b>Minutes per claim</b><p>Test the four-minute assumption. Include time spent on corrections.</p></div>
  <div><b>Invalid claims caught</b><p>Of all invalid claims, what share did reviewers catch?</p></div>
  <div><b>Valid claims flagged</b><p>Of all valid claims, what share did reviewers flag by mistake?</p></div></div></div>`,'score'));
-scene('economics','Cost and acceptance test','cream',3,priceView+valueView+acceptanceView);
+scene('economics','Savings and acceptance test','cream',2,valueView+acceptanceView);
 scene('risks','What could go wrong?','cream',2,
  header('Risks &amp; controls','What could go wrong?')+
  pos(84,210,815,[
@@ -542,8 +542,8 @@ function nav(){
  $('.title').textContent=({
   deployment:['Two on-site options','Implementation and support'],
   options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation'],
-  sizing:['Pilot recommendation','Monthly and annual storage','Three-year storage plan'],
-  economics:['Year-one cost','Time and cash savings','Pilot acceptance test']
+  sizing:['Pilot recommendation','Monthly and annual storage','Three-year storage plan','Year-one planning estimate'],
+  economics:['Time and cash savings','Pilot acceptance test']
  })[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
  $('#prev').disabled=!cursor;$('#next').innerHTML=cursor===all.length-1?'Restart '+icon('replay',24):'Next '+icon('next',25);
@@ -651,7 +651,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
   $('.stamp',p).textContent=returned?'DETAILS REQUESTED':'APPROVED   RM70';
   $('.approvedMsg',p).textContent=returned?'Returned to the employee. No entry goes to accounting.':'Finance records its RM70 decision in the test log.';
  }
- if(s.key==='economics'&&b===1)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
+ if(s.key==='economics'&&b===0)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
  if(s.key==='memory')room(p);
