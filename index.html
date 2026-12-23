@@ -51,6 +51,16 @@
 #overview{padding:0 13px}.slide-number{font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}.slide-number span{color:#bcb8b3}.rule{width:1px;height:24px;background:#565552;margin:0 10px}.deck-footer .title{font-weight:500;color:#d8d1c7;max-width:455px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spacer{flex:1}.steps{display:flex;gap:5px;align-items:center;margin-right:18px}.steps button{min-width:0;width:31px}.steps button:after{content:"";height:7px;width:100%;border-radius:9px;background:#5b5b5a}.steps .past:after{background:var(--paper)}.steps .here:after{background:var(--amber)}.progress-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:#ffffff15}.progress-bar span{display:block;background:var(--amber);height:100%;transition:width .45s var(--curve)}
 .hiddenNav .deck-footer{opacity:0;pointer-events:none}.hiddenNav .deck-footer:focus-within{opacity:1;pointer-events:auto}.overlay{position:absolute;inset:0;z-index:10;background:#151515ee;color:var(--paper);padding:45px 75px;display:none;backdrop-filter:blur(10px)}.overlay.open{display:block}.overlayHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.overlay h3{font-size:40px}.indexGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.indexGrid button{text-align:left;display:flex;gap:17px;align-items:center;font-size:21px;font-weight:550;padding:10px 20px;height:100px;border-radius:14px;background:var(--slate)}.indexGrid .ix{color:var(--amber);font-family:var(--head);font-weight:700;font-size:28px}.indexGrid button:hover,.indexGrid button.active{background:var(--amber);color:var(--ink)}.indexGrid button:hover .ix,.indexGrid button.active .ix{color:var(--ink)}.keys{display:flex;align-items:center;justify-content:center;gap:23px;margin-top:33px;font-size:19px}.keys b{color:var(--amber)}#playPause{display:none}#playPause.shown{display:flex}#playPause span{font-size:17px;font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}.still *{animation:none!important;transition:none!important}
 
+
+.take{position:absolute;inset:0;padding:63px 84px 80px}.take[hidden]{display:none!important}.animated .take>.cap,.animated .take>h2,.animated .take>.lede{animation:rise .55s var(--curve) both}.take>.lede{font-size:25px}.refs{position:absolute;left:85px;top:780px;display:flex;align-items:center;gap:25px;line-height:1.35;font-size:18px;z-index:5}.refs span{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:16px}.refs a{font-weight:500;color:var(--mute);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.coal .refs a{color:var(--soft)}.refs a:hover{color:#964900}.coal .refs a:hover{color:var(--amber)}.method{text-align:right;font-size:18px;color:var(--soft)}.takeaway{font-weight:550;font-size:24px}
+.responsibilities{display:grid;gap:36px}.responsibilities p{color:var(--soft);font-size:24px}.responsibilities h3{font-size:31px}.scopeBox,.pilotCheck,.estimateBox,.driveBlock,.vendorCard{padding:37px 40px;border-radius:var(--radius);color:var(--ink);background:var(--paper)}.scopeBox{background:var(--amber);min-height:492px}.scopeBox .cap,.pilotCheck .cap,.estimateBox .cap,.driveBlock .cap{font-size:17px;color:var(--ink);letter-spacing:1.7px}.scopeBox .cap:before{background:var(--ink)}.scopeBox h3{margin:24px 0 26px;font-size:38px}.scopeBox ul,.pilotCheck ul{padding-left:25px;font-size:24px;line-height:1.38}.scopeBox li,.pilotCheck li{padding-left:4px;margin:13px 0}
+.devices{display:grid;grid-template-columns:1fr 1fr;gap:80px}.devices:before{content:"";position:absolute;top:23px;bottom:0;left:50%;width:2px;background:var(--border)}.deviceHead{display:flex;align-items:center;justify-content:space-between;height:128px}.deviceHead h3{font-size:37px}.deviceHead p{margin-top:7px;font-size:21px}.deviceHead svg{flex-shrink:0;max-width:147px}.devicePrice{font:750 73px/1.06 var(--head);letter-spacing:-.05em;margin:6px 0}.priceKind{font-size:20px;color:var(--mute);margin:4px 0 22px}.deviceSpecs div{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--border);height:54px;font-size:22px}.deviceSpecs b{font-weight:600}.device:nth-child(2){--delay:200ms}.gapResult,.benchCall{display:flex;align-items:center;padding:17px 28px;gap:34px;min-height:96px;border-radius:15px;color:var(--ink);background:var(--amber);font-size:22px;line-height:1.35;--delay:400ms}.gapResult strong,.benchCall b{font:730 30px/1.2 var(--head);letter-spacing:-.035em;flex:none}.gapResult span,.benchCall span{border-left:2px solid var(--ink);padding-left:30px}
+.speedRow{display:grid;grid-template-columns:376px 1fr 145px;align-items:center;min-height:106px;border-top:1.5px solid #56534d}.speedRow h3{font-size:31px}.speedRow p{font-size:19px;color:var(--soft);margin-top:4px}.speedRow b{font:700 42px var(--head);text-align:right;letter-spacing:-.03em}.plotLegend{font-size:17px;letter-spacing:1.7px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:14px;color:var(--soft)}.plotLegend span{letter-spacing:0;font-size:20px;font-weight:500}.speedScale{height:34px;border-radius:5px;background:#414141}.speedScale i,.testScale i{display:block;height:100%;background:var(--cream);border-radius:5px;transform-origin:left}.speedRow:nth-child(2) .speedScale i,.testScale i+i{background:var(--amber)}.animated .speedScale i,.animated .testScale i,.animated .take .costFill{animation:sweep 1s var(--curve) var(--delay) both;transform-origin:left}.benchCall{background:var(--cream)}
+.userLine{display:grid;grid-template-columns:270px 1fr 145px;align-items:center;height:91px;padding:0 17px;border-bottom:1px solid var(--border)}.userLine b{font:700 26px var(--head);letter-spacing:-.035em}.userLine small{display:block;font-size:18px}.userOut{text-align:right;font:700 24px var(--head);letter-spacing:-.045em}.userHead{font-weight:600;font-size:17px;letter-spacing:1.5px;height:49px}.userHead>div{display:flex;gap:9px;align-items:center;letter-spacing:0;font-size:19px}.userHead span:last-child{text-align:right}.userHead i{background:var(--ink);display:inline-block;width:19px;height:14px;border-radius:3px}.userHead i+i{background:var(--amber);margin-left:13px}.testScale i{height:13px;border-radius:3px;background:var(--ink)}.testScale i+i{margin-top:7px}.focusRun{background:var(--cream);border-radius:10px;border-color:transparent}.vendorCard{background:var(--ink);color:var(--paper);height:419px}.vendorCard .cap{font-size:17px;letter-spacing:1.2px;color:var(--amber)}.vendorCard h3{font-size:75px;color:var(--amber);margin:23px 0 0;letter-spacing:-.055em}.vendorCard p{font-size:23px;margin-top:8px}.vendorCard hr,.storageEstimate hr{border:0;border-top:2px solid var(--mute);margin:23px 0}.vendorCard b{font:700 38px var(--head);letter-spacing:-.04em}
+.tier{height:420px;text-align:center;border-radius:20px;background:var(--slate);border:3px solid var(--paper)}.tier1,.tier2{height:326px;background:var(--cream);border-color:transparent;color:var(--ink)}.tier2{background:var(--amber)}.tier h3{font-size:32px;margin-top:12px}.tier>span{font-size:18px;font-weight:500}.tier1 h3,.tier2 h3{margin-top:21px}.tierLabel{font-size:20px;text-align:center;line-height:1.18;font-weight:500;white-space:nowrap}.tierLabel b{font-size:29px;color:var(--amber)}.tierLabel small{font-size:20px;margin-left:16px;padding-left:16px;border-left:1px solid #858585;color:var(--soft)}.slot{height:25px;border:1.8px dashed #858585;border-radius:5px;opacity:.66}.rooms .guest{height:30px}.transit{color:var(--amber);opacity:.22;text-align:center}.memory[data-beat="2"] .hopA,.memory[data-beat="3"] .hopB,.memory[data-beat="4"] .transit{opacity:1}.memory[data-beat="4"] .transit{transform:rotate(180deg)}.explainRoom{display:grid;grid-template-columns:364px 1fr;gap:25px;align-items:center;min-height:65px}.explainRoom h3{color:var(--amber);font-size:31px}.explainRoom p{font-size:22px;line-height:1.36}.memory .method{font-size:17px}
+.storageEstimate h3{font-size:77px;letter-spacing:-.05em;margin:24px 0 4px}.storageEstimate h3 small{font-size:33px;letter-spacing:-.02em}.storageEstimate p{font-size:24px;color:var(--soft);margin-top:8px}.storageSum{font:650 31px var(--head);margin:29px 0 0}.storageSum b{font-size:45px;letter-spacing:-.04em;color:var(--amber)}.storageEstimate strong{font:700 32px var(--head);letter-spacing:-.04em}.driveBlock{padding:32px 38px}.drive{display:flex;gap:22px;align-items:center;margin:27px 0}.drive h3{font-size:35px}.drive p,.scaleOut p{font-size:22px;margin-top:5px;line-height:1.38}.scaleOut{margin:27px -38px -32px;padding:24px 38px 28px;background:var(--cream);border-radius:0 0 var(--radius) var(--radius)}.scaleOut b{font:720 26px var(--head);letter-spacing:-.03em}
+.rateList .cap{margin-bottom:25px}.rateItem{padding:20px 0;border-top:1px solid #56534d}.rateItem h3{font-size:32px}.rateItem p{font-size:23px;margin-top:8px;color:var(--soft)}.estimateBox h3{margin:15px 0 27px;font-size:67px;letter-spacing:-.05em}.estimateBox .costRow{height:77px}.estimateBox .caution{font-size:21px}.pilotCheck h3{margin:21px 0 12px}.pilotCheck p,.pilotCheck ul{font-size:23px}.pilotCheck ul{margin-top:19px}.pilotCheck li::marker{color:#9d4c08}.valueView .takeaway{color:var(--amber)}.take .enter{will-change:auto}.take .savings .savingMath{margin-top:44px}
+
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -207,41 +217,131 @@ scene('model','Model choices','coal',2,
  pos(912,210,613,`<div class="comparison">${cap('Baseline to beat')}<h3>OCR and templates</h3><p>Simple for consistent receipts. New layouts may need new templates.</p>
  ${cue(1,'<hr>'+cap('Rejected')+'<h3>AI makes the final decision</h3><p>Results can vary, and Finance needs to explain each decision.</p>')} </div>`)+
  pos(87,739,1430,cue(1,'Compare field accuracy and processing time on the same unseen receipts.','modelTest')));
-scene('options','Two on-site options','cream',1,
- header('Deployment options','Who builds and runs the workflow?','Both options keep data on site. Compare the people, integration work and support each one needs.')+
+
+// Each view is one clicker-controlled step within the existing scene numbers.
+const citations={
+ abs:['NeweggBusiness · ABS','https://www.neweggbusiness.com/abs-ai-tpc-aitpc245k5060ti-mid-tower/p/9B-83-367-002'],
+ dgx:['NVIDIA · specifications','https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/'],
+ price:['NVIDIA · Feb 2026 MSRP','https://forums.developer.nvidia.com/t/2-23-2026-price-change-announcement/361713'],
+ perf:['llama.cpp · CUDA scoreboard, Flash Attention off','https://github.com/ggml-org/llama.cpp/discussions/15013'],
+ support:['MaiStorage · aiDAPTIV+ support','https://www.maistorage.com/aidaptiv/'],
+ partner:['MaiStorage · Malaysia','https://www.maistorage.com/about/'],
+ pricing:['Phison · platform pricing','https://www.phison.ai/pricing/'],
+ capacity:['Phison · server tests','https://www.phison.ai/gpu-server/'],
+ tiers:['Phison · memory tiers','https://www.phisonenterprise.com/pascari-aidaptiv/'],
+ storage:['Phison · storage server','https://www.phison.ai/storage-server/'],
+ flash:['Phison · AI cache','https://www.phisonenterprise.com/aidaptiv-cache-memory/'],
+ kv:['Phison · KV cache','https://www.phisonenterprise.com/kv-cache-extension-reuse/']
+};
+const refs=(...ids)=>`<div class="refs"><span>Sources</span>${ids.map(k=>`<a href="${citations[k][1]}" target="_blank" rel="noopener noreferrer">${citations[k][0]} ↗</a>`).join('')}</div>`;
+const take=(i,theme,body)=>`<div class="take ${theme}" data-take="${i}" hidden>${body}</div>`;
+const diagramPC=svg(146,145,`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
+ <path fill="${ivory}" d="M15 23L72 6L132 22L76 39Z"/>
+ <path fill="${sand}" d="M15 23L76 39V139L15 119Z"/>
+ <path fill="${ink}" d="M76 39L132 22V122L76 139Z"/>
+ <path d="M25 40L65 51V119L25 106Z" fill="${orange}"/>
+ <path d="M28 78l34 9m-34-2 34 9" stroke="${ink}" stroke-width="5"/>
+ ${[56,88].map(y=>`<g transform="translate(104 ${y}) skewY(-15)"><circle r="14" stroke="${orange}" fill="none"/><circle r="4" fill="${ivory}"/></g>`).join('')}
+ <path d="M91 120l15-5" stroke="${ivory}"/></g>`);
+const diagramSpark=svg(176,145,`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
+ <path d="M8 63L81 42Q88 40 94 42L166 60L166 99L87 124L8 103Z" fill="#c5ab82"/>
+ <path d="M8 63L88 84L88 124L8 103Z" fill="${ink}"/>
+ <path d="M8 63L80 41Q88 39 94 41L166 60L88 85Z" fill="#e3d1ad"/>
+ ${seq(17,i=>bez('M'+(15+i*4)+' '+(70+i*1.04)+'v28','#d3b786',1.7))}
+ <path d="M111 86l29-9" stroke-width="2.5"/></g>`);
+const device=(art,title,model,price,caption,items)=>`<article class="device enter"><div class="deviceHead"><div><h3>${title}</h3><p>${model}</p></div>${art}</div>
+ <div class="devicePrice">US$${price}</div><div class="priceKind">${caption}</div>
+ <div class="deviceSpecs">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></article>`;
+const specView=take(2,'cream specs',
+ header('Hardware comparison &nbsp; / &nbsp; US price references','What would each pilot machine cost?')+
+ pos(84,187,1432,
+ device(diagramPC,'ABS AI Training PC','AITPC245K5060TI · Phison aiDAPTIV+','3,499','NeweggBusiness listing · Out of stock',[
+ ['Processor','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
+ device(diagramSpark,'NVIDIA DGX Spark','Founders Edition','4,699','NVIDIA’s February 2026 suggested retail price',[
+ ['Processor','GB10 Grace Blackwell'],['Memory','128 GB shared by CPU and GPU'],['Storage','4 TB NVMe']]),'devices')+
+ pos(84,659,1432,'<strong>US$1,200 price gap</strong><span>Start with an ABS quote if stock returns. Get local prices for both systems, including delivery, integration and support.</span>','gapResult enter')+refs('abs','dgx','price'));
+const benchData=[['RTX 5060 Ti','16 GB · GPU used in the ABS PC',90.94],['DGX Spark','128 GB unified memory',57.21],['Quadro T1000','4 GB · GPU reference',27.82]];
+const benchView=take(3,'coal inference',
+ header('Published benchmark &nbsp; / &nbsp; Text generation','How fast did each generate text?','The llama.cpp community tested Llama 2 7B at 4-bit precision. Each run generated 128 tokens.')+
+ pos(84,263,1432,`<div class="plotLegend">OUTPUT TOKENS PER SECOND <span>Higher is faster</span></div>
+ ${benchData.map(([name,detail,value],i)=>`<div class="speedRow"><div><h3>${name}</h3><p>${detail}</p></div><div class="speedScale"><i style="width:${value}%;--delay:${i*190}ms"></i></div><b>${value.toFixed(2)}</b></div>`).join('')}`,'speedChart')+
+ pos(84,650,1432,'<b>What to test next</b><span>These runs used different software builds. They measure text generation only. Test both PCs on real receipts for accuracy and review time.</span>','benchCall')+
+ refs('perf')+pos(951,781,562,'Llama 2 7B · Q4_0 · tg128 · CUDA','method'));
+const partnerView=take(1,'coal partners',
+ header('Implementation &amp; support','Who helps when a claim gets stuck?')+
+ pos(85,225,845,
+ row('server','MaiStorage in Malaysia','MaiStorage resells Phison products locally. Ask its team to size the storage and quote the pilot.',40)+
+ row('cpu','Phison technical support','Phison helps set up aiDAPTIV+, troubleshoot issues, adjust firmware and tune performance.',200)+
+ row('person','Finance and IT','Finance resolves disputed amounts. IT checks failed imports, manages access and escalates platform issues.',360),'responsibilities')+
+ pos(967,210,550,`<div class="scopeBox">${cap('Agree before launch')}<h3>What goes into the contract?</h3><ul><li>On-site engineering days and training</li><li>Review screen and accounting integration</li><li>Support hours, response targets and escalation contacts</li></ul></div>`,'enter','--delay:460ms')+
+ refs('partner','support'));
+const comparisonTable=take(0,'cream delivery',
+ header('Deployment options','Who builds and runs the workflow?','Both routes keep data on site. Compare the engineering work and ongoing support each one needs.')+
  pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>Example hardware &nbsp; / &nbsp; DGX Spark</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
  ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
- pos(86,770,1435,'Confirm ownership, service hours, response times and the manual fallback in writing.','small'));
-scene('traffic','Quiet hour vs peak hour','cream',1,
+ pos(86,770,1435,'The ABS workstation is a pilot option. Phison quotes the enterprise platform separately.','small'));
+scene('options','Support, pricing and benchmarks','cream',4,comparisonTable+partnerView+specView+benchView);
+const vendorRows=[['RTX 6000 Ada','GPT-OSS-120B',10,40],['RTX PRO 6000','GPT-OSS-120B',20,60],['H200','Llama 3.3 70B',20,100],['B300','Llama 3.3 70B',60,180]];
+const vendorView=take(1,'cream vendorTest',
+ header('Phison server benchmark &nbsp; / &nbsp; Concurrent users','The H200 test went from 20 to 100 users','Phison tested eight GPUs per server. Each row compares the same hardware with aiDAPTIV off and on.')+
+ pos(82,266,882,`<div class="userLine userHead"><span>GPU / MODEL</span><div><i></i> Without <i></i> With aiDAPTIV</div><span>USERS</span></div>
+ ${vendorRows.map(([gpu,model,a,b],i)=>`<div class="userLine ${i===2?'focusRun':''}"><div><b>${gpu}</b><small>${model}</small></div>
+ <div class="testScale"><i style="width:${a/1.8}%;--delay:${i*150}ms"></i><i style="width:${b/1.8}%;--delay:${210+i*150}ms"></i></div><div class="userOut">${a} → ${b}</div></div>`).join('')}`,'userChart')+
+ pos(1005,261,512,`<div class="vendorCard">${cap('H200 × 8 &nbsp; / &nbsp; Llama 3.3 70B')}<h3>20 → 100</h3><p>concurrent users</p><hr><b>7.4 s → 8.3 s</b><p>Time to first token rose by 0.9 seconds at the higher load.</p></div>`,'enter','--delay:680ms')+
+ pos(84,707,1432,'More people could use the server at once. We still need to test receipts per hour on each PC.','takeaway')+
+ refs('capacity'));
+scene('traffic','Peak traffic and server tests','cream',2,
+ take(0,'cream',
  header('Capacity test &nbsp; / &nbsp; Illustrative traffic','Can we clear the year-end rush?','Assume the same processing rate of 60 receipts per hour in both tests.')+
  pos(80,259,1440,`<svg viewBox="0 0 1440 500" id="fallback"></svg><video playsinline muted preload="auto" aria-label="A queue develops when 100 receipts arrive in one hour and 60 are processed."></video>`,'film')+
- pos(87,784,1430,'Replay actual peak batches and time the last receipt against Finance’s deadline.','small'));
+ pos(87,784,1430,'Replay actual peak batches and time the last receipt against Finance’s deadline.','small'))+vendorView);
 
 
-const figure=svg(32,32,'<circle cx="16" cy="8" r="6.3" fill="currentColor"/><path d="M4 28v-3c0-6 5-9 12-9s12 3 12 9v3Z" fill="currentColor"/>');
-const seat=(i,ssd)=>ssd?[687+(i%4)*45,176+Math.floor(i/4)*42]:[55+(i%10)*47,85+Math.floor(i/10)*35];
-const chairs=(n,ssd)=>seq(n,i=>{let [x,y]=seat(i,ssd);return pos(x+4,y+1,24,'','chair')});
-scene('memory','The 100-seat room','coal',4,
+const figure=svg(30,30,'<circle cx="16" cy="8" r="6.3" fill="currentColor"/><path d="M4 28v-3c0-6 5-9 12-9s12 3 12 9v3Z" fill="currentColor"/>');
+const seat=(i,tier)=>tier===0?[44+(i%10)*43,85+Math.floor(i/10)*32]:[647+(tier-1)*468+(i%5)*48,173+Math.floor(i/5)*47];
+const chairs=(n,tier)=>seq(n,i=>{let [x,y]=seat(i,tier);return pos(x+4,y+2,23,'','slot')});
+const floorPlan=[['GPU memory','Active work','16 GB VRAM'],['System RAM','Temporary staging','32 GB RAM'],['AI cache SSD','Less-active state','320 GB AI100E']];
+const zones=[[0,0,505],[598,63,337],[1066,63,337]];
+scene('memory','The 100-seat room','coal',5,
  header('<span style="text-transform:none">aiDAPTIV</span> &nbsp; / &nbsp; Memory analogy','What if the room has <em>100 seats?</em>')+
- pos(80,219,925,`<div class="mainRoom"><h3>GPU memory <small>VRAM</small></h3></div><div class="sideRoom"><h3>SSD cache</h3></div>
- ${chairs(100,false)+chairs(20,true)}
- ${pos(568,243,67,icon('next',64),'moveArrow')}
- ${seq(100,i=>pos(0,0,32,figure,'guest'))}
- ${pos(6,461,545,'<strong class="activeCount">40</strong> / 100 seats occupied','seatLabel')}
- ${pos(641,461,260,'<strong class="cacheCount">0</strong> in cache','seatLabel')}
- `,'rooms')+
- pos(1050,242,480,'<div class="roomState"></div>','roomStory')+
- pos(87,765,1440,'Each person represents a unit of model memory. The claims queue is separate.','small'));
-scene('budget','Sizing and year-one cost','coal',3,
- header('Sizing &amp; cost &nbsp; / &nbsp; Planning assumptions','What would we need for the pilot?')+
- pos(86,233,625,`<div class="size"><b>10 GB <small>/ month</small></b><p>5,000 receipts × 2 MB. Allow about 360 GB for 12 months including a 3× allowance for storage and backups.</p></div>
- <div class="size"><b>10 <small>concurrent users</small></b><p>Test simultaneous uploads and reviews.</p></div>
- <div class="size"><b>1 <small>GPU server</small></b><p>Start with 24 GB of VRAM for OCR and a 7B model at 4-bit precision. Benchmark peak load.</p></div>`,'hardware')+
- pos(86,239,624,cue(2,`<div class="micro">POTENTIAL SAVINGS &nbsp; / &nbsp; EXAMPLE</div><div class="savingMath">If <b>1,000</b> claims each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div><p>Finance could use that time for other work. It saves money only if it reduces an expense such as overtime.</p>`,'savings'))+
- pos(779,227,737,`<div class="costs"><p class="micro">YEAR ONE &nbsp; / &nbsp; ESTIMATE IN MYR</p>
- ${cue(1,'<h2>RM80k–250k</h2>','totalCost')}
- ${[['Hardware',30,80],['Setup and integration',30,120],['Software and support',20,50]].map(([n,lo,hi],i)=>`<div class="costRow"><div>${n}</div>${cue(1,`<b>RM${lo}k–${hi}k</b><div class="costTrack"><div class="costFill" style="width:${(hi-lo)/1.25}%;margin-left:${lo/1.25}%;--delay:${i*220}ms"></div></div>`)}</div>`).join('')}
- <div class="caution">Request an itemised quote after the load test.</div></div>`));
+ pos(97,197,1410,
+ floorPlan.map(([title,desc,amount],i)=>pos(...zones[i],`<h3>${title}</h3><span>${desc}</span>`,'tier tier'+i)+chairs(i===0?100:20,i)+
+ pos(zones[i][0],427,zones[i][2],`<b class="count${i}">0</b> <span>${['in use','staged','cached'][i]}</span><small>${amount}</small>`,'tierLabel')).join('')+
+ pos(511,186,80,icon('next',57),'transit hopA')+
+ pos(948,186,100,icon('next',57),'transit hopB')+
+ seq(100,i=>pos(0,0,30,figure,'guest')),'rooms')+
+ pos(85,692,1430,'<h3></h3><p></p>','explainRoom')+
+ refs('tiers','abs','kv')+pos(917,781,594,'One seat represents a piece of model state.','method'));
+const storageView=take(0,'coal capacityPlan',
+ header('Pilot sizing &nbsp; / &nbsp; Storage','Where do the receipts go?')+
+ pos(86,216,675,`<div class="storageEstimate">${cap('Planning estimates')}<h3>10 GB <small>per month</small></h3>
+ <p>5,000 receipts × 2 MB each</p>
+ <div class="storageSum"><b>360 GB</b> for one year</div>
+ <p>10 GB × 12 months × 3 copies. Keep originals and working files on site, with a separate backup.</p>
+ <hr><strong>10 simultaneous users</strong><p>Start with one GPU workstation. Test a 4‑bit 7B model at peak load.</p></div>`)+
+ pos(805,205,707,`<div class="driveBlock">${cap('ABS pilot workstation')}
+ <div class="drive">${icon('db',44)}<div><h3>1 TB NVMe</h3><p>Primary drive for files and applications</p></div></div>
+ <div class="drive">${icon('cpu',44)}<div><h3>320 GB AI100E</h3><p>Dedicated AI cache. Exclude it from the space available for receipts.</p></div></div>
+ <div class="scaleOut"><b>Optional enterprise storage</b><p>Phison’s storage server supports scheduled snapshots, automatic rebuilds and data rebalancing.</p></div></div>`,'enter','--delay:200ms')+
+ refs('abs','flash','storage'));
+const priceView=take(1,'coal pricingView',
+ header('Year-one budget &nbsp; / &nbsp; Planning estimate','What would the full rollout cost?')+
+ pos(86,223,657,`<div class="rateList">${cap('Phison’s pricing model')}
+ ${[['Hardware','One-time purchase. Size the server after the load test.'],['Phison HCI','Annual software subscription per GPU.'],['Wren AI, if selected','Annual subscription per concurrent session for reporting. Excluded from this pilot.']].map(([k,v],i)=>`<div class="rateItem enter" style="--delay:${i*170}ms"><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>`)+
+ pos(770,208,747,`<div class="estimateBox">${cap('Illustrative budget &nbsp; / &nbsp; Malaysia')}<h3>RM80k–250k</h3>
+ ${[['Server and storage',30,80],['Setup and integration',30,120],['Software and support',20,50]].map(([n,lo,hi],i)=>`<div class="costRow"><div>${n}</div><b>RM${lo}k–${hi}k</b><div class="costTrack"><div class="costFill" style="width:${(hi-lo)/1.25}%;margin-left:${lo/1.25}%;--delay:${i*180}ms"></div></div></div>`).join('')}
+ <div class="caution">Request a local, itemised quote. This estimate is for a wider rollout, separate from the pilot PC.</div></div>`)+refs('pricing'));
+const valueView=take(2,'coal valueView',
+ header('Pilot decision &nbsp; / &nbsp; Acceptance test','Which option earns a rollout?')+
+ pos(86,227,650,`<div class="savings">${cap('Potential time saved &nbsp; / &nbsp; Example')}<div class="savingMath">If <b>1,000</b> claims per month each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div><p>Finance can use that time for other work. Cash savings depend on costs avoided, such as overtime.</p></div>`)+
+ pos(779,207,734,`<div class="pilotCheck">${cap('ABS vs DGX Spark &nbsp; / &nbsp; Proposed test')}
+ <h3>Same receipts. Same rules.</h3>
+ <p>Run the same OCR pipeline and 4-bit model with 1, 5 and 10 simultaneous users on each machine.</p>
+ <ul><li>Count amount errors using Finance’s verified totals.</li><li>Measure receipts per hour and the wait for the slowest 5% of claims.</li><li>Check review time and the full local cost, including support.</li></ul></div>`,'enter')+
+ pos(85,766,1430,'Choose the lowest-cost option that meets Finance’s accuracy and turnaround targets.','takeaway'));
+scene('budget','Storage, cost and pilot test','coal',3,storageView+priceView+valueView);
+
+
 scene('risks','What could go wrong?','cream',2,
  header('Risks &amp; controls','What could go wrong?')+
  pos(84,210,815,[
@@ -306,6 +406,48 @@ function showRush(svg,t){
  svg.innerHTML=h;
 }
 
+const roomsText=[
+ ['40 seats in use','The GPU keeps the data it needs right now in fast memory. The room sizes are illustrative.'],
+ ['All 100 seats taken','More sessions can fill fast memory. The 20 white figures represent cached context the model is using less often.'],
+ ['Stage in RAM','On supported systems, aiDAPTIV can move cached context to system RAM. Here, that frees 20 seats in GPU memory.'],
+ ['Retain on flash','The dedicated SSD can retain this context, called the key/value (KV) cache, for reuse. The GPU still does the computation.'],
+ ['Bring it back','Moving context back takes time. Test whether the extra capacity helps our receipt workload before paying for it.']
+];
+function room(p){
+ const [head,copy]=roomsText[beat];
+ $('.explainRoom h3',p).textContent=head;
+ $('.explainRoom p',p).textContent=copy;
+ const guests=$$('.guest',p),counts=[0,1,2].map(n=>$('.count'+n,p));
+ const colours=['var(--slate)',sand,orange];
+ tween([1150,2300,3100,3000,4900][beat],t=>{
+  const sizes=[0,0,0];
+  guests.forEach((el,i)=>{
+   const moving=i%10>=8,j=Math.floor(i/10)*2+i%10-8;
+   let [x,y]=seat(i,0),alpha=1,z=0,flying=false;
+   if(beat<=1){
+    alpha=beat===0?(i>=40?0:smooth((t-i*.017)*3.2)):i<40?1:smooth((t-(i-40)*.013)*4.5);
+    y+=13*(1-alpha)
+   }else if(moving){
+    const u=clamp((t-j*.021)/.595);
+    const recall=beat===4;
+    const a=recall?(u<.5?2:1):beat-2, b=recall?a-1:a+1;
+    const fraction=recall?(a===2?u*2:u*2-1):u;
+    const q=smooth((fraction-.025)/.94);
+    const [ax,ay]=seat(a===0?i:j,a),[bx,by]=seat(b===0?i:j,b);
+    x=ax+(bx-ax)*q;y=ay+(by-ay)*q-46*Math.sin(Math.PI*q);
+    z=q>.5?b:a;flying=q>.005&&q<.995;
+   }
+   if(alpha>.5)sizes[z]++;
+   el.style.transform=`translate(${x}px,${y}px) scale(${.68+.32*alpha})`;
+   el.style.opacity=alpha;el.style.zIndex=flying?4:moving?2:1;
+   el.style.color=flying?orange:z>0?ink:moving&&beat>0?ivory:orange;
+   el.style.background=flying?ink:colours[z];el.style.borderRadius=flying?'50%':'4px';
+  });
+  counts.forEach((el,i)=>el.textContent=sizes[i]);
+ })
+}
+
+
 /* Clicker and keyboard navigation for the interactive deck. */
 const pages=$$('.deck > .slide'),total=pages.length,all=[];
 registry.forEach((s,n)=>s.beats.forEach((v,b)=>all.push([n,b])));
@@ -327,10 +469,10 @@ scale();addEventListener('resize',scale);
 function nav(){
  const s=registry[idx];
  $('.slide-number').innerHTML=num(idx+1)+' <span>/ '+num(total)+'</span>';
- $('.title').textContent=s.title;
+ $('.title').textContent=({options:['Two on-site options','Implementation and support','ABS vs DGX Spark','Text generation benchmark'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
  $('#prev').disabled=!cursor;$('#next').innerHTML=cursor===all.length-1?'Restart '+icon('replay',24):'Next '+icon('next',25);
- $('#playPause').classList.toggle('shown',s.key==='traffic');
+ $('#playPause').classList.toggle('shown',s.key==='traffic'&&beat===0);
  $('.progress-bar span').style.width=(cursor+1)/all.length*100+'%';
  $('.sr').textContent=s.title+' · Step '+(beat+1)+' of '+s.beats.length;
  $$('.indexGrid button').forEach((el,j)=>el.classList.toggle('active',idx===j));
@@ -374,36 +516,6 @@ function route(p){
   if(t===1)write(stages[beat]);
  })
 }
-const roomText=[
- ['Quiet period','Plenty of space','Imagine GPU memory as a meeting room. Forty of the 100 seats are occupied.','The seat counts illustrate memory use, not a hardware benchmark.'],
- ['Peak demand','All seats taken','More active sessions can fill GPU memory. Some cached context may be idle for now.','The 20 white figures represent less-active model data.'],
- ['Move to flash','20 seats free','On supported workloads, aiDAPTIV can move less-active key/value (KV) cache to SSD.','This frees memory. The GPU still does the processing.'],
- ['Recall','Bring it back','When that context is needed again, the system retrieves it from flash. Transfers take time.','Test end-to-end latency before paying for extra capacity.']
-];
-function room(p){
- let [tag,title,body,foot]=roomText[beat];
- $('.roomState',p).innerHTML=`<div class="enter"><div class="micro">${tag}</div><h3>${title}</h3><p>${body}</p><div class="small">${foot}</div></div>`;
- let guests=$$('.guest',p),a=$('.activeCount',p),b=$('.cacheCount',p);
- tween([1100,2400,3700,4100][beat],t=>{
-  let front=0,wait=0;
-  guests.forEach((el,i)=>{
-   const movable=i%10>=8,j=Math.floor(i/10)*2+i%10-8;
-   let [x,y]=seat(i,false),q=0,alpha=1;
-   if(beat<=1){
-    alpha=beat===0?(i>=40?0:smooth((t-i*.017)*3.2)):i<40?1:smooth((t-(i-40)*.013)*4.5);
-    y+=13*(1-alpha)
-   }else if(movable){
-    let [sx,sy]=seat(j,true),u=smooth((t-j*.026)/.5);q=beat===2?u:1-u;
-    x+=(sx-x)*q;y+=(sy-y)*q-55*Math.sin(Math.PI*q);
-   }
-   if(alpha>.5){if(q>.5)wait++;else front++}
-   el.style.transform=`translate(${x}px,${y}px) scale(${.7+.3*alpha})`;
-   el.style.opacity=alpha;el.style.zIndex=movable?2:1;
-   el.style.color=q>.50?ink:(movable&&beat>0?ivory:orange);el.style.background=q>.98?sand:q>.02?'transparent':'var(--slate)';
-  });
-  a.textContent=front;b.textContent=wait;
- })
-}
 function filmButton(){
 
  const b=$('#playPause'),time=Math.ceil(12-clipT),mode=paused||ended?'play':'pause';
@@ -411,7 +523,7 @@ function filmButton(){
  b.innerHTML=icon(mode,22)+'<span>'+num(time)+'s</span>';b.setAttribute('aria-label',mode==='play'?'Play traffic film':'Pause traffic film')
 }
 function movieLoop(now){
- if(registry[idx].key!=='traffic'||paused)return;
+ if(registry[idx].key!=='traffic'||beat!==0||paused)return;
  if(vectorFilm){
   clipT=Math.min(12,clipT+(now-clipLast)/1000);showRush(fallback,clipT)
  }else{clipT=video.currentTime;if(video.readyState>=2&&clipT>0)film.classList.add('playing')}
@@ -433,7 +545,7 @@ function movie(force=false){
  frame=requestAnimationFrame(movieLoop)
 }
 function pauseClip(){
- if(registry[idx].key!=='traffic')return;
+ if(registry[idx].key!=='traffic'||beat!==0)return;
  if(ended){movie(true);return}
  paused=!paused;filmButton();
  if(paused){video.pause();cancelAnimationFrame(frame)}
@@ -449,6 +561,11 @@ function show(n,b=0,skip=false,choice=false,replay=false){
  if(replay&&beat===0){p.classList.remove('animated','is-active');void p.offsetWidth}
  p.classList.add('is-active');p.dataset.beat=b;
  p.classList.toggle('animated',!instant);
+ $$('.take',p).forEach(el=>{
+  const showThis=Number(el.dataset.take)===beat;
+  if(replay&&showThis){el.hidden=true;void p.offsetWidth}
+  el.hidden=!showThis;
+ });
  $$('.cue',p).forEach(el=>{
    const step=Number(el.dataset.cue);el.classList.remove('fresh');
    el.classList.toggle('on',step<=beat);
@@ -463,7 +580,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
  if(s.key==='memory')room(p);
- if(s.key==='traffic')movie(replay);
+ if(s.key==='traffic'&&beat===0)movie(replay);
  if(s.key==='pilot')$$('.phase',p).forEach((el,i)=>{el.classList.toggle('dim',i>b);el.classList.toggle('current',i===b)});
  nav()
 }
@@ -473,7 +590,7 @@ function replayCue(){show(idx,beat,false,returned,true)}
 function fromHash(){let m=/^#\/(\d+)(?:\/(\d+))?/.exec(location.hash);show(m?Number(m[1])-1:0,m&&m[2]?Number(m[2])-1:0)}
 function closeOverlays(){ for(let o of $$('.overlay'))o.classList.remove('open');$('.deck-footer').inert=false;deck.inert=false }
 function toggle(sel){let opened=$(sel).classList.contains('open');closeOverlays();if(!opened){
- if(registry[idx].key==='traffic'&&!paused&&!ended)pauseClip();
+ if(registry[idx].key==='traffic'&&beat===0&&!paused&&!ended)pauseClip();
  $(sel).classList.add('open');deck.inert=true;$('.deck-footer').inert=true;$(sel+' .iconBtn').focus()
 }}
 function fullscreen(){if(!document.fullscreenElement)root.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.()}
