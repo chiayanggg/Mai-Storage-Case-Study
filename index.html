@@ -61,9 +61,11 @@
 .storageEstimate h3{font-size:77px;letter-spacing:-.05em;margin:24px 0 4px}.storageEstimate h3 small{font-size:33px;letter-spacing:-.02em}.storageEstimate p{font-size:24px;color:var(--soft);margin-top:8px}.storageSum{font:650 31px var(--head);margin:29px 0 0}.storageSum b{font-size:45px;letter-spacing:-.04em;color:var(--amber)}.storageEstimate strong{font:700 32px var(--head);letter-spacing:-.04em}.driveBlock{padding:32px 38px}.drive{display:flex;gap:22px;align-items:center;margin:27px 0}.drive h3{font-size:35px}.drive p,.scaleOut p{font-size:22px;margin-top:5px;line-height:1.38}.scaleOut{margin:27px -38px -32px;padding:24px 38px 28px;background:var(--cream);border-radius:0 0 var(--radius) var(--radius)}.scaleOut b{font:720 26px var(--head);letter-spacing:-.03em}
 .rateList .cap{margin-bottom:25px}.rateItem{padding:20px 0;border-top:1px solid #56534d}.rateItem h3{font-size:32px}.rateItem p{font-size:23px;margin-top:8px;color:var(--soft)}.estimateBox h3{margin:15px 0 27px;font-size:67px;letter-spacing:-.05em}.estimateBox .costRow{height:77px}.estimateBox .caution{font-size:21px}.pilotCheck h3{margin:21px 0 12px}.pilotCheck p,.pilotCheck ul{font-size:23px}.pilotCheck ul{margin-top:19px}.pilotCheck li::marker{color:#9d4c08}.valueView .takeaway{color:var(--amber)}.take .enter{will-change:auto}.take .savings .savingMath{margin-top:44px}
 
-.pairLine{display:grid;grid-template-columns:283px 1fr 1fr;min-height:75px;border-bottom:2px solid var(--border);align-items:stretch;font-size:22px;line-height:1.36}
-.pairLine>*{display:flex;flex-direction:column;justify-content:center;padding:15px 27px}.pairLine>:first-child{padding-left:0;font-weight:600}.pairLine>:last-child{background:var(--cream)}.pairHead{font:700 30px/1.15 var(--head);letter-spacing:-.035em;border:0}.pairHead>:first-child{font:600 22px var(--body);letter-spacing:0}
-.pairHead>:nth-child(2){background:var(--ink);color:var(--paper);border-radius:16px 0 0 0}.pairHead>:last-child{border-radius:0 16px 0 0;background:var(--amber)}.pairHead small{font:500 20px var(--body);margin-top:6px;letter-spacing:0}.pairLine:last-child{min-height:111px}
+.pairTable{width:100%;table-layout:fixed;border-spacing:0;text-align:left;font-size:22px;line-height:1.34;font-variant-numeric:tabular-nums}
+.pairTable th,.pairTable td{padding:7px 26px;vertical-align:middle;border-bottom:1.5px solid var(--border)}.pairTable th{font-weight:600}.pairTable tr>:first-child{width:273px;padding-left:0}
+.pairTable thead th{height:63px;border:0}.pairTable thead th:not(:first-child){font:710 30px/1.1 var(--head);letter-spacing:-.035em}.pairTable thead th:nth-child(2){background:var(--ink);color:var(--paper);border-radius:16px 0 0}.pairTable thead th:last-child{border-radius:0 16px 0 0;background:var(--amber)}
+.pairTable td:last-child{background:var(--cream)}.pairTable tbody tr:first-child{height:60px}.pairTable tbody tr:not(:first-child,:last-child){height:47px}.pairTable tbody tr:last-child{height:79px}
+.pairTable b{font:740 32px/1.15 var(--head);letter-spacing:-.035em;vertical-align:middle}.pairTable small{display:inline-block;font-size:18px;font-weight:500;margin-left:12px;vertical-align:middle;color:var(--mute)}
 .inference .speedRow{min-height:127px;grid-template-columns:340px 1fr 183px}.inference .speedRow h3{font-size:35px}.inference .speedRow b{font-size:49px}.inference .speedScale{height:40px}.inference .speedRow:nth-child(2) i{background:var(--cream)}.inference .speedRow:nth-child(3) i{background:var(--amber)}
 .inference .benchCall{min-height:135px;padding:22px 36px}.inference .benchCall b{font-size:65px;letter-spacing:-.045em}.inference .benchCall span{font-size:23px;line-height:1.4}
 .loadMath{display:grid;grid-template-columns:1.04fr 1fr 1fr 1.09fr;gap:26px;align-items:center;height:190px}.loadCell{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;height:100%;border-top:2px solid var(--border);border-bottom:2px solid var(--border);font-size:22px;font-weight:500}
@@ -229,7 +231,7 @@ scene('model','Model choices','coal',2,
 // Each view is one clicker-controlled step within the existing scene numbers.
 const citations={
  abs:['ABS Lite · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc245k5060ti-mid-tower/p/9B-83-367-002'],
- cyclone:['Newegg · Cyclone Aqua','https://www.newegg.com/p/N82E16883362067'],
+ omen:['Newegg · HP OMEN 45L','https://www.newegg.com/onen-gaming-desktop-pcs-nvidia-geforce-rtx-5060-ti-intel-core-ultra-9-285k-32gb-1tb-ssd-hp-omen-45l-gt22-black/p/3D5-0005-03VX1'],
  family:['NeweggBusiness · PC lineup','https://www.neweggbusiness.com/promotions/server/25-0463/index.html'],
  standard:['Standard · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc265kf5070ti-micro-tower/p/9B-83-367-001'],
  perf:['llama.cpp · CUDA scoreboard, Flash Attention off','https://github.com/ggml-org/llama.cpp/discussions/15013'],
@@ -253,16 +255,20 @@ const towerArt=(accent,vents=false)=>svg(146,145,`<g stroke="${ink}" stroke-widt
  ${vents?seq(7,i=>bez('M'+(86+i*6)+' '+(55-i*1.7)+'v54',accent,2.4)):[56,88].map(y=>`<g transform="translate(104 ${y}) skewY(-15)"><circle r="14" stroke="${accent}" fill="none"/><circle r="4" fill="${ivory}"/></g>`).join('')}
  <path d="M91 120l15-5" stroke="${ivory}"/></g>`);
 const baselineView=take(0,'cream baseline',
- header('Hardware comparison &nbsp; / &nbsp; Conventional PC vs Lite','What does Phison add to a 16 GB GPU?','Both PCs have an RTX 5060 Ti with 16 GB of VRAM, 32 GB of system RAM and a 1 TB NVMe drive.')+
- pos(84,267,1432,`<div class="pairLine pairHead">
- <div>Configuration</div>
- <div>ABS Cyclone Aqua<small>Conventional desktop</small></div>
- <div>ABS AI Training PC Lite<small>Phison aiDAPTIV+</small></div></div>
- ${[['CPU and OS','Core Ultra 7 260K · Windows 11','Core Ultra 5 245K · Ubuntu'],
+ header('Hardware comparison &nbsp; / &nbsp; Gaming desktop vs Lite','Would a gaming PC be enough?')+
+ pos(84,198,1432,`<table class="pairTable" aria-label="US desktop configurations and listed prices">
+ <thead><tr><th scope="col">Configuration</th><th scope="col">HP OMEN 45L GT22</th><th scope="col">ABS AI Training PC Lite</th></tr></thead>
+ <tbody>${[
+ ['US listing price','<b>US$3,529</b> <small>Newegg marketplace</small>','<b>US$3,499</b> <small>NeweggBusiness · Out of stock</small>'],
+ ['CPU and OS','Core Ultra 9 285K · Windows 11 Pro','Core Ultra 5 245K · Ubuntu'],
+ ['GPU','GeForce RTX 5060 Ti','GeForce RTX 5060 Ti'],
+ ['Memory','16 GB VRAM + 32 GB system RAM','16 GB VRAM + 32 GB system RAM'],
+ ['File storage','1 TB NVMe SSD','1 TB NVMe SSD'],
  ['AI cache SSD','None listed','320 GB Phison AI100E'],
- ['When VRAM fills','The runtime may need to use system RAM or reduce the batch size.','aiDAPTIV can move reusable model data to the SSD on supported workloads.']].map(([k,a,b],i)=>`<div class="pairLine enter" style="--delay:${110+i*160}ms"><b>${k}</b><div>${a}</div><div>${b}</div></div>`).join('')}`,'pairTable')+
- pos(84,657,1432,'<strong>Test the cache</strong><span>The CPUs and operating systems differ. To isolate the benefit, replay the same receipts on the Lite with aiDAPTIV off and on.</span>','gapResult enter')+
- refs('cyclone','abs','tiers'));
+ ['When VRAM fills','The software may use system RAM or process fewer receipts at a time.','On supported workloads, aiDAPTIV can move reusable model data to the SSD.']
+ ].map(([k,a,b],i)=>`<tr class="enter" style="--delay:${60+i*90}ms"><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`)+
+ pos(84,659,1432,'<strong>Is the cache worth it?</strong><span>Keep an existing PC if it meets Finance’s targets. To test the cache, run the same peak batch on Lite with aiDAPTIV off and on.</span>','gapResult enter','--delay:820ms')+
+ refs('omen','abs','tiers'));
 const device=(art,title,model,price,items)=>`<article class="device enter"><div class="deviceHead"><div><h3>${title}</h3><p>${model}</p></div>${art}</div>
  <div class="devicePrice">US$${price}</div><div class="priceKind">NeweggBusiness · Out of stock</div>
  <div class="deviceSpecs">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></article>`;
@@ -283,7 +289,7 @@ const benchView=take(2,'coal inference',
  pos(84,603,1432,`<b>${(benchData[1][2]/benchData[0][2]).toFixed(2)}×</b><span>The RTX 5070 Ti generated text at nearly twice the rate. The runs used different software builds and did not measure receipt throughput or the effect of aiDAPTIV.</span>`,'benchCall enter','--delay:850ms')+
  refs('perf')+pos(951,781,562,'Llama 2 7B · Q4_0 · tg128 · CUDA','method'));
 const pilotSize=take(3,'cream pilotSize',
- header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','Both PCs have 16 GB of VRAM. Test the lower-priced Lite first with the 4-bit 7B model.')+
+ header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','If a new PC is needed, test Lite with the 4-bit 7B model before paying for the standard version.')+
  pos(84,276,1432,`<div class="loadMath">
  ${[['5,000','receipts per month'],['22','working days'],['8','hours per day'],['28.4','receipts per hour']].map(([n,unit],i)=>`<div class="loadCell enter" style="--delay:${i*240}ms">${i?'<i>'+(i===3?'≈':'÷')+'</i>':''}<b>${n}</b><span>${unit}</span></div>`).join('')}</div>`)+
  pos(84,506,1432,`<div class="peakNumber">${cap('Illustrative peak')}<strong>100</strong> receipts/hour</div><div class="peakTest"><h3>Can Finance finish on time?</h3><p>Replay a busy hour with up to 10 users. Check errors and waiting time. If the GPU is the bottleneck, repeat the test on the standard PC.</p></div>`,'peakPlan enter','--delay:1050ms')+
@@ -490,7 +496,7 @@ scale();addEventListener('resize',scale);
 function nav(){
  const s=registry[idx];
  $('.slide-number').innerHTML=num(idx+1)+' <span>/ '+num(total)+'</span>';
- $('.title').textContent=({options:['Conventional PC vs Lite','Lite vs standard','GPU text generation','Pilot recommendation'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Two on-site options','Implementation and support','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
+ $('.title').textContent=({options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation','Pilot recommendation'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Two on-site options','Implementation and support','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
  $('#prev').disabled=!cursor;$('#next').innerHTML=cursor===all.length-1?'Restart '+icon('replay',24):'Next '+icon('next',25);
  $('#playPause').classList.toggle('shown',s.key==='traffic'&&beat===0);
