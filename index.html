@@ -61,6 +61,14 @@
 .storageEstimate h3{font-size:77px;letter-spacing:-.05em;margin:24px 0 4px}.storageEstimate h3 small{font-size:33px;letter-spacing:-.02em}.storageEstimate p{font-size:24px;color:var(--soft);margin-top:8px}.storageSum{font:650 31px var(--head);margin:29px 0 0}.storageSum b{font-size:45px;letter-spacing:-.04em;color:var(--amber)}.storageEstimate strong{font:700 32px var(--head);letter-spacing:-.04em}.driveBlock{padding:32px 38px}.drive{display:flex;gap:22px;align-items:center;margin:27px 0}.drive h3{font-size:35px}.drive p,.scaleOut p{font-size:22px;margin-top:5px;line-height:1.38}.scaleOut{margin:27px -38px -32px;padding:24px 38px 28px;background:var(--cream);border-radius:0 0 var(--radius) var(--radius)}.scaleOut b{font:720 26px var(--head);letter-spacing:-.03em}
 .rateList .cap{margin-bottom:25px}.rateItem{padding:20px 0;border-top:1px solid #56534d}.rateItem h3{font-size:32px}.rateItem p{font-size:23px;margin-top:8px;color:var(--soft)}.estimateBox h3{margin:15px 0 27px;font-size:67px;letter-spacing:-.05em}.estimateBox .costRow{height:77px}.estimateBox .caution{font-size:21px}.pilotCheck h3{margin:21px 0 12px}.pilotCheck p,.pilotCheck ul{font-size:23px}.pilotCheck ul{margin-top:19px}.pilotCheck li::marker{color:#9d4c08}.valueView .takeaway{color:var(--amber)}.take .enter{will-change:auto}.take .savings .savingMath{margin-top:44px}
 
+.pairLine{display:grid;grid-template-columns:283px 1fr 1fr;min-height:75px;border-bottom:2px solid var(--border);align-items:stretch;font-size:22px;line-height:1.36}
+.pairLine>*{display:flex;flex-direction:column;justify-content:center;padding:15px 27px}.pairLine>:first-child{padding-left:0;font-weight:600}.pairLine>:last-child{background:var(--cream)}.pairHead{font:700 30px/1.15 var(--head);letter-spacing:-.035em;border:0}.pairHead>:first-child{font:600 22px var(--body);letter-spacing:0}
+.pairHead>:nth-child(2){background:var(--ink);color:var(--paper);border-radius:16px 0 0 0}.pairHead>:last-child{border-radius:0 16px 0 0;background:var(--amber)}.pairHead small{font:500 20px var(--body);margin-top:6px;letter-spacing:0}.pairLine:last-child{min-height:111px}
+.inference .speedRow{min-height:127px;grid-template-columns:340px 1fr 183px}.inference .speedRow h3{font-size:35px}.inference .speedRow b{font-size:49px}.inference .speedScale{height:40px}.inference .speedRow:nth-child(2) i{background:var(--cream)}.inference .speedRow:nth-child(3) i{background:var(--amber)}
+.inference .benchCall{min-height:135px;padding:22px 36px}.inference .benchCall b{font-size:65px;letter-spacing:-.045em}.inference .benchCall span{font-size:23px;line-height:1.4}
+.loadMath{display:grid;grid-template-columns:1.04fr 1fr 1fr 1.09fr;gap:26px;align-items:center;height:190px}.loadCell{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;height:100%;border-top:2px solid var(--border);border-bottom:2px solid var(--border);font-size:22px;font-weight:500}
+.loadCell i{position:absolute;left:-34px;top:48px;font:550 58px/1 var(--head);color:var(--mute)}.loadCell b{font:750 80px/1.12 var(--head);letter-spacing:-.06em;margin-bottom:8px}.loadCell:last-child{background:var(--amber);border:0;border-radius:var(--radius)}.loadCell:last-child i{left:-57px}
+.peakPlan{display:grid;grid-template-columns:460px 1fr;gap:50px;align-items:center;padding:35px 43px;border-radius:var(--radius);background:var(--ink);color:var(--paper);min-height:215px}.peakNumber{font-weight:550;font-size:25px}.peakNumber .cap{color:var(--amber);margin-bottom:12px}.peakNumber strong{font:750 78px/1 var(--head);color:var(--amber);letter-spacing:-.05em}.peakTest{border-left:1px solid #777;padding-left:42px}.peakTest p{margin-top:8px;color:var(--soft);font-size:23px}
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -220,9 +228,10 @@ scene('model','Model choices','coal',2,
 
 // Each view is one clicker-controlled step within the existing scene numbers.
 const citations={
- abs:['NeweggBusiness · ABS','https://www.neweggbusiness.com/abs-ai-tpc-aitpc245k5060ti-mid-tower/p/9B-83-367-002'],
- dgx:['NVIDIA · specifications','https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/dgx-spark/'],
- price:['NVIDIA · Feb 2026 MSRP','https://forums.developer.nvidia.com/t/2-23-2026-price-change-announcement/361713'],
+ abs:['ABS Lite · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc245k5060ti-mid-tower/p/9B-83-367-002'],
+ cyclone:['Newegg · Cyclone Aqua','https://www.newegg.com/p/N82E16883362067'],
+ family:['NeweggBusiness · PC lineup','https://www.neweggbusiness.com/promotions/server/25-0463/index.html'],
+ standard:['Standard · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc265kf5070ti-micro-tower/p/9B-83-367-001'],
  perf:['llama.cpp · CUDA scoreboard, Flash Attention off','https://github.com/ggml-org/llama.cpp/discussions/15013'],
  support:['MaiStorage · aiDAPTIV+ support','https://www.maistorage.com/aidaptiv/'],
  partner:['MaiStorage · Malaysia','https://www.maistorage.com/about/'],
@@ -235,52 +244,51 @@ const citations={
 };
 const refs=(...ids)=>`<div class="refs"><span>Sources</span>${ids.map(k=>`<a href="${citations[k][1]}" target="_blank" rel="noopener noreferrer">${citations[k][0]} ↗</a>`).join('')}</div>`;
 const take=(i,theme,body)=>`<div class="take ${theme}" data-take="${i}" hidden>${body}</div>`;
-const diagramPC=svg(146,145,`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
+const towerArt=(accent,vents=false)=>svg(146,145,`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
  <path fill="${ivory}" d="M15 23L72 6L132 22L76 39Z"/>
  <path fill="${sand}" d="M15 23L76 39V139L15 119Z"/>
  <path fill="${ink}" d="M76 39L132 22V122L76 139Z"/>
- <path d="M25 40L65 51V119L25 106Z" fill="${orange}"/>
+ <path d="M25 40L65 51V119L25 106Z" fill="${accent}"/>
  <path d="M28 78l34 9m-34-2 34 9" stroke="${ink}" stroke-width="5"/>
- ${[56,88].map(y=>`<g transform="translate(104 ${y}) skewY(-15)"><circle r="14" stroke="${orange}" fill="none"/><circle r="4" fill="${ivory}"/></g>`).join('')}
+ ${vents?seq(7,i=>bez('M'+(86+i*6)+' '+(55-i*1.7)+'v54',accent,2.4)):[56,88].map(y=>`<g transform="translate(104 ${y}) skewY(-15)"><circle r="14" stroke="${accent}" fill="none"/><circle r="4" fill="${ivory}"/></g>`).join('')}
  <path d="M91 120l15-5" stroke="${ivory}"/></g>`);
-const diagramSpark=svg(176,145,`<g stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
- <path d="M8 63L81 42Q88 40 94 42L166 60L166 99L87 124L8 103Z" fill="#c5ab82"/>
- <path d="M8 63L88 84L88 124L8 103Z" fill="${ink}"/>
- <path d="M8 63L80 41Q88 39 94 41L166 60L88 85Z" fill="#e3d1ad"/>
- ${seq(17,i=>bez('M'+(15+i*4)+' '+(70+i*1.04)+'v28','#d3b786',1.7))}
- <path d="M111 86l29-9" stroke-width="2.5"/></g>`);
-const device=(art,title,model,price,caption,items)=>`<article class="device enter"><div class="deviceHead"><div><h3>${title}</h3><p>${model}</p></div>${art}</div>
- <div class="devicePrice">US$${price}</div><div class="priceKind">${caption}</div>
+const baselineView=take(0,'cream baseline',
+ header('Hardware comparison &nbsp; / &nbsp; Conventional PC vs Lite','What does Phison add to a 16 GB GPU?','Both PCs have an RTX 5060 Ti with 16 GB of VRAM, 32 GB of system RAM and a 1 TB NVMe drive.')+
+ pos(84,267,1432,`<div class="pairLine pairHead">
+ <div>Configuration</div>
+ <div>ABS Cyclone Aqua<small>Conventional desktop</small></div>
+ <div>ABS AI Training PC Lite<small>Phison aiDAPTIV+</small></div></div>
+ ${[['CPU and OS','Core Ultra 7 260K · Windows 11','Core Ultra 5 245K · Ubuntu'],
+ ['AI cache SSD','None listed','320 GB Phison AI100E'],
+ ['When VRAM fills','The runtime may need to use system RAM or reduce the batch size.','aiDAPTIV can move reusable model data to the SSD on supported workloads.']].map(([k,a,b],i)=>`<div class="pairLine enter" style="--delay:${110+i*160}ms"><b>${k}</b><div>${a}</div><div>${b}</div></div>`).join('')}`,'pairTable')+
+ pos(84,657,1432,'<strong>Test the cache</strong><span>The CPUs and operating systems differ. To isolate the benefit, replay the same receipts on the Lite with aiDAPTIV off and on.</span>','gapResult enter')+
+ refs('cyclone','abs','tiers'));
+const device=(art,title,model,price,items)=>`<article class="device enter"><div class="deviceHead"><div><h3>${title}</h3><p>${model}</p></div>${art}</div>
+ <div class="devicePrice">US$${price}</div><div class="priceKind">NeweggBusiness · Out of stock</div>
  <div class="deviceSpecs">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></article>`;
-const specView=take(2,'cream specs',
- header('Hardware comparison &nbsp; / &nbsp; US price references','What would each pilot machine cost?')+
+const specView=take(1,'cream specs',
+ header('ABS AI Training PC &nbsp; / &nbsp; US price references','What changes if we upgrade from Lite?')+
  pos(84,187,1432,
- device(diagramPC,'ABS AI Training PC','AITPC245K5060TI · Phison aiDAPTIV+','3,499','NeweggBusiness listing · Out of stock',[
- ['Processor','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
- device(diagramSpark,'NVIDIA DGX Spark','Founders Edition','4,699','NVIDIA’s February 2026 suggested retail price',[
- ['Processor','GB10 Grace Blackwell'],['Memory','128 GB shared by CPU and GPU'],['Storage','4 TB NVMe']]),'devices')+
- pos(84,659,1432,'<strong>US$1,200 price gap</strong><span>Start with an ABS quote if stock returns. Get local prices for both systems, including delivery, integration and support.</span>','gapResult enter')+refs('abs','dgx','price'));
-const benchData=[['RTX 5060 Ti','16 GB · GPU used in the ABS PC',90.94],['DGX Spark','128 GB unified memory',57.21],['Quadro T1000','4 GB · GPU reference',27.82]];
-const benchView=take(3,'coal inference',
- header('Published benchmark &nbsp; / &nbsp; Text generation','How fast did each generate text?','The llama.cpp community tested Llama 2 7B at 4-bit precision. Each run generated 128 tokens.')+
- pos(84,263,1432,`<div class="plotLegend">OUTPUT TOKENS PER SECOND <span>Higher is faster</span></div>
- ${benchData.map(([name,detail,value],i)=>`<div class="speedRow"><div><h3>${name}</h3><p>${detail}</p></div><div class="speedScale"><i style="width:${value}%;--delay:${i*190}ms"></i></div><b>${value.toFixed(2)}</b></div>`).join('')}`,'speedChart')+
- pos(84,650,1432,'<b>What to test next</b><span>These runs used different software builds. They measure text generation only. Test both PCs on real receipts for accuracy and review time.</span>','benchCall')+
+ device(towerArt(orange),'Lite','AITPC245K5060TI · Phison aiDAPTIV+','3,499',[
+ ['CPU and GPU','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
+ device(towerArt(orange,true),'Standard','AITPC265KF5070TI · Phison aiDAPTIV+','4,499.99',[
+ ['CPU and GPU','Core Ultra 7 265KF + RTX 5070 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','2 TB NVMe + 320 GB AI100E cache']]),'devices')+
+ pos(84,659,1432,'<strong>About US$1,001 more</strong><span>The standard PC upgrades the CPU and GPU and doubles file storage. VRAM and AI cache stay the same. Request Malaysian quotes for both.</span>','gapResult enter')+
+ refs('family','abs','standard'));
+const benchData=[['RTX 5060 Ti','Lite · 16 GB VRAM',90.94],['RTX 5070 Ti','Standard · 16 GB VRAM',176.85]];
+const benchView=take(2,'coal inference',
+ header('Published benchmark &nbsp; / &nbsp; GPU text generation','How much faster is the RTX 5070 Ti?','The llama.cpp community used the same 4-bit Llama 2 7B model and generated 128 tokens per run.')+
+ pos(84,272,1432,`<div class="plotLegend">OUTPUT TOKENS PER SECOND <span>Higher is faster</span></div>
+ ${benchData.map(([name,detail,value],i)=>`<div class="speedRow"><div><h3>${name}</h3><p>${detail}</p></div><div class="speedScale"><i style="width:${value/2}%;--delay:${160+i*230}ms"></i></div><b>${value.toFixed(2)}</b></div>`).join('')}`,'speedChart')+
+ pos(84,603,1432,`<b>${(benchData[1][2]/benchData[0][2]).toFixed(2)}×</b><span>The RTX 5070 Ti generated text at nearly twice the rate. The runs used different software builds and did not measure receipt throughput or the effect of aiDAPTIV.</span>`,'benchCall enter','--delay:850ms')+
  refs('perf')+pos(951,781,562,'Llama 2 7B · Q4_0 · tg128 · CUDA','method'));
-const partnerView=take(1,'coal partners',
- header('Implementation &amp; support','Who helps when a claim gets stuck?')+
- pos(85,225,845,
- row('server','MaiStorage in Malaysia','MaiStorage resells Phison products locally. Ask its team to size the storage and quote the pilot.',40)+
- row('cpu','Phison technical support','Phison helps set up aiDAPTIV+, troubleshoot issues, adjust firmware and tune performance.',200)+
- row('person','Finance and IT','Finance resolves disputed amounts. IT checks failed imports, manages access and escalates platform issues.',360),'responsibilities')+
- pos(967,210,550,`<div class="scopeBox">${cap('Agree before launch')}<h3>What goes into the contract?</h3><ul><li>On-site engineering days and training</li><li>Review screen and accounting integration</li><li>Support hours, response targets and escalation contacts</li></ul></div>`,'enter','--delay:460ms')+
- refs('partner','support'));
-const comparisonTable=take(0,'cream delivery',
- header('Deployment options','Who builds and runs the workflow?','Both routes keep data on site. Compare the engineering work and ongoing support each one needs.')+
- pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>Example hardware &nbsp; / &nbsp; DGX Spark</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
- ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
- pos(86,770,1435,'The ABS workstation is a pilot option. Phison quotes the enterprise platform separately.','small'));
-scene('options','Support, pricing and benchmarks','cream',4,comparisonTable+partnerView+specView+benchView);
+const pilotSize=take(3,'cream pilotSize',
+ header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','Both PCs have 16 GB of VRAM. Test the lower-priced Lite first with the 4-bit 7B model.')+
+ pos(84,276,1432,`<div class="loadMath">
+ ${[['5,000','receipts per month'],['22','working days'],['8','hours per day'],['28.4','receipts per hour']].map(([n,unit],i)=>`<div class="loadCell enter" style="--delay:${i*240}ms">${i?'<i>'+(i===3?'≈':'÷')+'</i>':''}<b>${n}</b><span>${unit}</span></div>`).join('')}</div>`)+
+ pos(84,506,1432,`<div class="peakNumber">${cap('Illustrative peak')}<strong>100</strong> receipts/hour</div><div class="peakTest"><h3>Can Finance finish on time?</h3><p>Replay a busy hour with up to 10 users. Check errors and waiting time. If the GPU is the bottleneck, repeat the test on the standard PC.</p></div>`,'peakPlan enter','--delay:1050ms')+
+ pos(84,761,1432,'The model may fit in GPU memory. Check whether the AI cache helps as more users join.','small'));
+scene('options','Which PC fits the pilot?','cream',4,baselineView+specView+benchView+pilotSize);
 const vendorRows=[['RTX 6000 Ada','GPT-OSS-120B',10,40],['RTX PRO 6000','GPT-OSS-120B',20,60],['H200','Llama 3.3 70B',20,100],['B300','Llama 3.3 70B',60,180]];
 const vendorView=take(1,'cream vendorTest',
  header('Phison server benchmark &nbsp; / &nbsp; Concurrent users','The H200 test went from 20 to 100 users','Phison tested eight GPUs per server. Each row compares the same hardware with aiDAPTIV off and on.')+
@@ -319,27 +327,40 @@ const storageView=take(0,'coal capacityPlan',
  <div class="storageSum"><b>360 GB</b> for one year</div>
  <p>10 GB × 12 months × 3 copies. Keep originals and working files on site, with a separate backup.</p>
  <hr><strong>10 simultaneous users</strong><p>Start with one GPU workstation. Test a 4‑bit 7B model at peak load.</p></div>`)+
- pos(805,205,707,`<div class="driveBlock">${cap('ABS pilot workstation')}
+ pos(805,205,707,`<div class="driveBlock">${cap('ABS Lite workstation')}
  <div class="drive">${icon('db',44)}<div><h3>1 TB NVMe</h3><p>Primary drive for files and applications</p></div></div>
  <div class="drive">${icon('cpu',44)}<div><h3>320 GB AI100E</h3><p>Dedicated AI cache. Exclude it from the space available for receipts.</p></div></div>
  <div class="scaleOut"><b>Optional enterprise storage</b><p>Phison’s storage server supports scheduled snapshots, automatic rebuilds and data rebalancing.</p></div></div>`,'enter','--delay:200ms')+
  refs('abs','flash','storage'));
-const priceView=take(1,'coal pricingView',
+const partnerView=take(2,'coal partners',
+ header('Implementation &amp; support','Who helps when a claim gets stuck?')+
+ pos(85,225,845,
+ row('server','MaiStorage in Malaysia','MaiStorage resells Phison products locally. Ask its team to size the storage and quote the pilot.',40)+
+ row('cpu','Phison technical support','Phison helps set up aiDAPTIV+, troubleshoot issues, adjust firmware and tune performance.',200)+
+ row('person','Finance and IT','Finance resolves disputed amounts. IT checks failed imports, manages access and escalates platform issues.',360),'responsibilities')+
+ pos(967,210,550,`<div class="scopeBox">${cap('Agree before launch')}<h3>What goes into the contract?</h3><ul><li>On-site engineering days and training</li><li>Review screen and accounting integration</li><li>Support hours, response targets and escalation contacts</li></ul></div>`,'enter','--delay:460ms')+
+ refs('partner','support'));
+const comparisonTable=take(1,'cream delivery',
+ header('Deployment options','Who builds and runs the workflow?','Both routes keep data on site. Compare the engineering work and ongoing support each one needs.')+
+ pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>IT team and software partner</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
+ ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
+ pos(86,770,1435,'The ABS workstation is a pilot option. Phison quotes the enterprise platform separately.','small'));
+const priceView=take(3,'coal pricingView',
  header('Year-one budget &nbsp; / &nbsp; Planning estimate','What would the full rollout cost?')+
  pos(86,223,657,`<div class="rateList">${cap('Phison’s pricing model')}
  ${[['Hardware','One-time purchase. Size the server after the load test.'],['Phison HCI','Annual software subscription per GPU.'],['Wren AI, if selected','Annual subscription per concurrent session for reporting. Excluded from this pilot.']].map(([k,v],i)=>`<div class="rateItem enter" style="--delay:${i*170}ms"><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>`)+
  pos(770,208,747,`<div class="estimateBox">${cap('Illustrative budget &nbsp; / &nbsp; Malaysia')}<h3>RM80k–250k</h3>
  ${[['Server and storage',30,80],['Setup and integration',30,120],['Software and support',20,50]].map(([n,lo,hi],i)=>`<div class="costRow"><div>${n}</div><b>RM${lo}k–${hi}k</b><div class="costTrack"><div class="costFill" style="width:${(hi-lo)/1.25}%;margin-left:${lo/1.25}%;--delay:${i*180}ms"></div></div></div>`).join('')}
  <div class="caution">Request a local, itemised quote. This estimate is for a wider rollout, separate from the pilot PC.</div></div>`)+refs('pricing'));
-const valueView=take(2,'coal valueView',
+const valueView=take(4,'coal valueView',
  header('Pilot decision &nbsp; / &nbsp; Acceptance test','Which option earns a rollout?')+
  pos(86,227,650,`<div class="savings">${cap('Potential time saved &nbsp; / &nbsp; Example')}<div class="savingMath">If <b>1,000</b> claims per month each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div><p>Finance can use that time for other work. Cash savings depend on costs avoided, such as overtime.</p></div>`)+
- pos(779,207,734,`<div class="pilotCheck">${cap('ABS vs DGX Spark &nbsp; / &nbsp; Proposed test')}
+ pos(779,207,734,`<div class="pilotCheck">${cap('Lite vs standard &nbsp; / &nbsp; Proposed test')}
  <h3>Same receipts. Same rules.</h3>
- <p>Run the same OCR pipeline and 4-bit model with 1, 5 and 10 simultaneous users on each machine.</p>
+ <p>Test Lite with aiDAPTIV off and on at 1, 5 and 10 users. For a GPU upgrade test, keep OCR, the model and cache settings the same.</p>
  <ul><li>Count amount errors using Finance’s verified totals.</li><li>Measure receipts per hour and the wait for the slowest 5% of claims.</li><li>Check review time and the full local cost, including support.</li></ul></div>`,'enter')+
  pos(85,766,1430,'Choose the lowest-cost option that meets Finance’s accuracy and turnaround targets.','takeaway'));
-scene('budget','Storage, cost and pilot test','coal',3,storageView+priceView+valueView);
+scene('budget','Storage, support and cost','cream',5,storageView+comparisonTable+partnerView+priceView+valueView);
 
 
 scene('risks','What could go wrong?','cream',2,
@@ -469,7 +490,7 @@ scale();addEventListener('resize',scale);
 function nav(){
  const s=registry[idx];
  $('.slide-number').innerHTML=num(idx+1)+' <span>/ '+num(total)+'</span>';
- $('.title').textContent=({options:['Two on-site options','Implementation and support','ABS vs DGX Spark','Text generation benchmark'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
+ $('.title').textContent=({options:['Conventional PC vs Lite','Lite vs standard','GPU text generation','Pilot recommendation'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Two on-site options','Implementation and support','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
  $('#prev').disabled=!cursor;$('#next').innerHTML=cursor===all.length-1?'Restart '+icon('replay',24):'Next '+icon('next',25);
  $('#playPause').classList.toggle('shown',s.key==='traffic'&&beat===0);
@@ -576,7 +597,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
   $('.stamp',p).textContent=returned?'DETAILS REQUESTED':'APPROVED   RM70';
   $('.approvedMsg',p).textContent=returned?'Returned to the employee. No entry goes to accounting.':'Finance records its RM70 decision in the test log.';
  }
- if(s.key==='budget'&&b===2)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
+ if(s.key==='budget'&&b===4)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
  if(s.key==='memory')room(p);
