@@ -419,8 +419,8 @@ const acceptanceView=take(1,'cream acceptance',
 
 scene('serverTest','Phison’s H200 benchmark','cream',1,vendorView);
 scene('deployment','Deployment and support','cream',2,comparisonTable+partnerView);
-scene('options','Compare the hardware','cream',3,baselineView+specView+benchView);
-scene('sizing','Pilot sizing and budget','cream',4,pilotSize+storageView+retentionView+priceView);
+scene('options','Hardware and budget','cream',4,baselineView+specView+benchView+priceView);
+scene('sizing','Pilot sizing and storage','cream',3,pilotSize+storageView+retentionView);
 scene('pilot','An eight-week pilot','cream',3,
  header('Pilot plan &nbsp; / &nbsp; Proposed timing','Eight weeks to test the case')+
  pos(86,211,1428,[['01','Weeks 1–2','Measure','Finance labels past claims. Record current review time and errors.'],['02','Weeks 3–6','Run in shadow','Test 1, 5 and 10 users. Compare assisted and manual review on matched receipts. No live payments.'],['03','Weeks 7–8','Decide','Review the results, peak delays and the full quote. Expand, revise or stop.']].map(([n,w,t,d],i)=>`<div class="phase"><div class="phaseHead"><span>${n}</span>${w}</div><h3>${t}</h3><p>${d}</p></div>`).join(''),'phases')+
@@ -551,8 +551,8 @@ function nav(){
  $('.slide-number').innerHTML=num(idx+1)+' <span>/ '+num(total)+'</span>';
  $('.title').textContent=({
   deployment:['Two on-site options','Implementation and support'],
-  options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation'],
-  sizing:['Pilot recommendation','Monthly and annual storage','Three-year storage plan','Year-one planning estimate'],
+  options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation','Year-one planning estimate'],
+  sizing:['Pilot recommendation','Monthly and annual storage','Three-year storage plan'],
   economics:['Time and cash savings','Pilot acceptance test']
  })[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
@@ -672,7 +672,10 @@ function show(n,b=0,skip=false,choice=false,replay=false){
 function move(c){if(c>=0&&c<all.length)show(...all[c],c<cursor)}
 function next(){if(cursor===all.length-1)show(0);else move(cursor+1)}
 function replayCue(){show(idx,beat,false,returned,true)}
-function fromHash(){let m=/^#\/(\d+)(?:\/(\d+))?/.exec(location.hash);show(m?Number(m[1])-1:0,m&&m[2]?Number(m[2])-1:0)}
+function fromHash(){
+ // Preserve bookmarks to the budget after it moved into the hardware section.
+ if(location.hash==='#/17/4')return show(15,3);
+ let m=/^#\/(\d+)(?:\/(\d+))?/.exec(location.hash);show(m?Number(m[1])-1:0,m&&m[2]?Number(m[2])-1:0)}
 function closeOverlays(){ for(let o of $$('.overlay'))o.classList.remove('open');$('.deck-footer').inert=false;deck.inert=false }
 function toggle(sel){let opened=$(sel).classList.contains('open');closeOverlays();if(!opened){
  if(registry[idx].key==='traffic'&&beat===0&&!paused&&!ended)pauseClip();
