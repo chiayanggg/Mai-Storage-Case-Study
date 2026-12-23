@@ -186,27 +186,6 @@ scene('math','The manual workload','cream',5,
  pos(0,489,1600,`${cue(3,`<div class="sum"><span>≈</span><strong data-value="333">333</strong><div>staff-hours<br>per month</div></div>`)}
  ${cue(4,icon('next',57)+'<div><b>About 42</b><br>eight-hour workdays</div>','equiv')}<div class="underMath">This estimates current work. Time a sample of real claims before estimating savings.</div>`,'sun result')+
  pos(90,547,1420,'<div class="rolls">'+seq(22,i=>`<div class="roll" style="--i:${i}">${icon('receipt',63)}</div>`)+'</div><div class="rollCap">Every receipt adds another round of checks.</div>','rollBox'));
-function flow(){
- const xs=[248,460,686,923,1151,1364], ys=[55,184,184,184,313,442];
- const names=['Submit<br>receipt','Read &amp;<br>classify','Check policy<br>&amp; balance','Flag<br>exceptions','Review<br>claim','Record in<br>test ledger'],icons=['camera','scan','rules','flag','person','ledger'];
- const path='M248 55H335Q355 55 355 75V164Q355 184 375 184H923H1017Q1037 184 1037 204V293Q1037 313 1057 313H1235Q1255 313 1255 333V422Q1255 442 1275 442H1364';
- return ['Staff','Local server','Finance','Accounting'].map((v,i)=>pos(0,129*i,1440,v,'lane')).join('')+
- pos(0,0,1440,svg(1440,503,bez(path,'#86837e',4,'stroke-dasharray="6 10"')+bez(path,orange,5,'class="route"')))+
- names.map((v,i)=>pos(xs[i]-88,ys[i]-48,176,icon(icons[i],32)+'<b>'+v+'</b>','station station'+i)).join('')+
- '<div class="traveller">'+icon('receipt',39)+'</div>';
-}
-scene('flow','AI prepares, Finance decides','coal',4,
- header('Proposed on-site workflow','AI prepares each claim.<br><em>Finance makes the final call.</em>')+
- pos(71,264,1440,flow(),'lanes')+
- pos(85,779,1430,`<div class="flowDesc"></div>`));
-const archSteps=[['camera','Intake','Check image quality and straighten scans.'],['db','Storage','Encrypt images, fields and audit logs.'],['scan','Local AI','OCR reads text. A local model extracts fields.'],['rules','Policy rules','Check limits, balances and duplicates.'],['person','Finance','Review evidence and approve or return.'],['ledger','Accounting','Send approved records to a test ledger.']];
-scene('architecture','From branch to ledger','cream',3,
- header('On-site architecture','From branch to ledger','Staff at HQ and eight branches submit photos or PDFs over the company network.')+
- pos(82,261,1436,`<div class="boundTitle">${icon('lock',27)} COMPANY NETWORK &nbsp; / &nbsp; KL HEADQUARTERS</div>
- <div class="archChain">${archSteps.map(([ic,t,d],i)=>`<div class="archStep enter" style="--delay:${i*230}ms">${chip(ic,48)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
- ${cue(1,icon('db',37)+'<div><b>Internal records</b><br>Policy versions, benefit balances and prior claims</div>','sources')}
- ${cue(2,icon('check',36)+'<div><b>Reviewer sign-off</b><br>Record the name, amount and reason.</div>','log')}`,'boundary')+
- pos(86,770,1440,'No public cloud AI. IT controls access and retention. The pilot makes no live payments.','small'));
 scene('limit','The RM70 policy limit','sun',4,
  header('Claim 01 &nbsp; / &nbsp; Illustrative meal limit','Would you pay the full RM100?')+
  pos(160,220,430,receipt(false),'stub')+
@@ -232,6 +211,27 @@ scene('balance','Catch an over-limit claim','cream',3,
  <div class="leftOver">RM1,000 available</div>
  ${cue(1,'<div>New claim &nbsp;<b>RM1,200</b></div>','requested')}
  ${cue(2,icon('flag',48)+'<div><h3>RM200 over the limit</h3><p>The employee can correct the amount. Finance rechecks the balance at approval.</p></div>','overwarn')}`,'balanceBody'));
+function flow(){
+ const xs=[248,460,686,923,1151,1364], ys=[55,184,184,184,313,442];
+ const names=['Submit<br>receipt','Read &amp;<br>classify','Check policy<br>&amp; balance','Flag<br>exceptions','Review<br>claim','Record in<br>test ledger'],icons=['camera','scan','rules','flag','person','ledger'];
+ const path='M248 55H335Q355 55 355 75V164Q355 184 375 184H923H1017Q1037 184 1037 204V293Q1037 313 1057 313H1235Q1255 313 1255 333V422Q1255 442 1275 442H1364';
+ return ['Staff','Local server','Finance','Accounting'].map((v,i)=>pos(0,129*i,1440,v,'lane')).join('')+
+ pos(0,0,1440,svg(1440,503,bez(path,'#86837e',4,'stroke-dasharray="6 10"')+bez(path,orange,5,'class="route"')))+
+ names.map((v,i)=>pos(xs[i]-88,ys[i]-48,176,icon(icons[i],32)+'<b>'+v+'</b>','station station'+i)).join('')+
+ '<div class="traveller">'+icon('receipt',39)+'</div>';
+}
+scene('flow','AI prepares, Finance decides','coal',4,
+ header('Proposed on-site workflow','AI prepares each claim.<br><em>Finance makes the final call.</em>')+
+ pos(71,264,1440,flow(),'lanes')+
+ pos(85,779,1430,`<div class="flowDesc"></div>`));
+const archSteps=[['camera','Intake','Check image quality and straighten scans.'],['db','Storage','Encrypt images, fields and audit logs.'],['scan','Local AI','OCR reads text. A local model extracts fields.'],['rules','Policy rules','Check limits, balances and duplicates.'],['person','Finance','Review evidence and approve or return.'],['ledger','Accounting','Send approved records to a test ledger.']];
+scene('architecture','From branch to ledger','cream',3,
+ header('On-site architecture','From branch to ledger','Staff at HQ and eight branches submit photos or PDFs over the company network.')+
+ pos(82,261,1436,`<div class="boundTitle">${icon('lock',27)} COMPANY NETWORK &nbsp; / &nbsp; KL HEADQUARTERS</div>
+ <div class="archChain">${archSteps.map(([ic,t,d],i)=>`<div class="archStep enter" style="--delay:${i*230}ms">${chip(ic,48)}<h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+ ${cue(1,icon('db',37)+'<div><b>Internal records</b><br>Policy versions, benefit balances and prior claims</div>','sources')}
+ ${cue(2,icon('check',36)+'<div><b>Reviewer sign-off</b><br>Record the name, amount and reason.</div>','log')}`,'boundary')+
+ pos(86,770,1440,'No public cloud AI. IT controls access and retention. The pilot makes no live payments.','small'));
 scene('model','Model choices','coal',2,
  header('Technical choices','What should the model do?')+
  pos(84,225,745,`${row('scan','Read the receipt','Local OCR turns a scan into text and records where each line came from.',70)}
