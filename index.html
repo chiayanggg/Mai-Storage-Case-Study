@@ -274,7 +274,7 @@ const towerArt=(accent,vents=false)=>svg(146,145,`<g stroke="${ink}" stroke-widt
  ${vents?seq(7,i=>bez('M'+(86+i*6)+' '+(55-i*1.7)+'v54',accent,2.4)):[56,88].map(y=>`<g transform="translate(104 ${y}) skewY(-15)"><circle r="14" stroke="${accent}" fill="none"/><circle r="4" fill="${ivory}"/></g>`).join('')}
  <path d="M91 120l15-5" stroke="${ivory}"/></g>`);
 const baselineView=take(0,'cream baseline',
- header('Hardware comparison &nbsp; / &nbsp; Gaming desktop vs Lite','Would a gaming PC be enough?')+
+ header('Hardware comparison &nbsp; / &nbsp; Gaming desktop vs Lite','Lite adds AI cache at a similar price')+
  pos(84,198,1432,`<table class="pairTable" aria-label="US desktop configurations and listed prices">
  <thead><tr><th scope="col">Configuration</th><th scope="col">HP OMEN 45L GT22</th><th scope="col">ABS AI Training PC Lite</th></tr></thead>
  <tbody>${[
@@ -286,8 +286,8 @@ const baselineView=take(0,'cream baseline',
  ['AI cache SSD','None listed','320 GB Phison AI100E'],
  ['When VRAM fills','The software may use system RAM or process fewer receipts at a time.','On supported workloads, aiDAPTIV can move reusable model data to the SSD.']
  ].map(([k,a,b],i)=>`<tr class="enter" style="--delay:${60+i*90}ms"><th scope="row">${k}</th><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`)+
- pos(84,659,1432,'<strong>Is the cache worth it?</strong><span>Keep an existing PC if it meets Finance’s targets. To test the cache, run the same peak batch on Lite with aiDAPTIV off and on.</span>','gapResult enter','--delay:820ms')+
- refs('omen','abs','tiers'));
+ pos(84,659,1432,'<strong>The Phison advantage</strong><span>When receipts share the same extraction instructions, aiDAPTIV can reuse that part of the model’s work across the batch.</span>','gapResult enter','--delay:820ms')+
+ refs('omen','abs','tiers','kv'));
 const device=(art,title,model,price,items)=>`<article class="device enter"><div class="deviceHead"><div><h3>${title}</h3><p>${model}</p></div>${art}</div>
  <div class="devicePrice">US$${price}</div><div class="priceKind">NeweggBusiness · Out of stock</div>
  <div class="deviceSpecs">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></article>`;
@@ -298,7 +298,7 @@ const specView=take(1,'cream specs',
  ['CPU and GPU','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
  device(towerArt(orange,true),'Standard','AITPC265KF5070TI · Phison aiDAPTIV+','4,499.99',[
  ['CPU and GPU','Core Ultra 7 265KF + RTX 5070 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','2 TB NVMe + 320 GB AI100E cache']]),'devices')+
- pos(84,659,1432,'<strong>About US$1,001 more</strong><span>The standard PC upgrades the CPU and GPU and doubles file storage. VRAM and AI cache stay the same. Request Malaysian quotes for both.</span>','gapResult enter')+
+ pos(84,659,1432,'<strong>About US$1,001 more</strong><span>The standard PC upgrades the CPU and GPU and doubles file storage. VRAM and AI cache stay the same.</span>','gapResult enter')+
  refs('family','abs','standard'));
 const benchData=[['RTX 5060 Ti','Lite · 16 GB VRAM',90.94],['RTX 5070 Ti','Standard · 16 GB VRAM',176.85]];
 const benchView=take(2,'coal inference',
@@ -308,11 +308,10 @@ const benchView=take(2,'coal inference',
  pos(84,603,1432,`<b>${(benchData[1][2]/benchData[0][2]).toFixed(2)}×</b><span>The RTX 5070 Ti generated text at nearly twice the rate. The runs used different software builds and did not measure receipt throughput or the effect of aiDAPTIV.</span>`,'benchCall enter','--delay:850ms')+
  refs('perf')+pos(951,781,562,'Llama 2 7B · Q4_0 · tg128 · CUDA','method'));
 const pilotSize=take(0,'cream pilotSize',
- header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','If a new PC is needed, test Lite with the 4-bit 7B model before paying for the standard version.')+
- pos(84,276,1432,`<div class="loadMath">
+ header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','We recommend the ABS AI Training PC Lite with Phison aiDAPTIV+ to run the 4-bit 7B model on site.')+
+ pos(84,292,1432,`<div class="loadMath">
  ${[['5,000','receipts per month'],['22','working days'],['8','hours per day'],['28.4','receipts per hour']].map(([n,unit],i)=>`<div class="loadCell enter" style="--delay:${i*240}ms">${i?'<i>'+(i===3?'≈':'÷')+'</i>':''}<b>${n}</b><span>${unit}</span></div>`).join('')}</div>`)+
- pos(84,506,1432,`<div class="peakNumber">${cap('Illustrative peak')}<strong>100</strong> receipts/hour</div><div class="peakTest"><h3>Can Finance finish on time?</h3><p>Replay a busy hour with up to 10 users. Check errors and waiting time. If the GPU is the bottleneck, repeat the test on the standard PC.</p></div>`,'peakPlan enter','--delay:1050ms')+
- pos(84,761,1432,'The model may fit in GPU memory. Check whether the AI cache helps as more users join.','small'));
+ pos(84,542,1432,`<div class="peakNumber">${cap('Illustrative peak')}<strong>100</strong> receipts/hour</div><div class="peakTest"><h3>About 3.5× the hourly average</h3><p>With up to 10 people submitting receipts at once, we’ll measure how long Lite takes to prepare each claim.</p></div>`,'peakPlan enter','--delay:1050ms'));
 const vendorRows=[['RTX 6000 Ada','GPT-OSS-120B',10,40],['RTX PRO 6000','GPT-OSS-120B',20,60],['H200','Llama 3.3 70B',20,100],['B300','Llama 3.3 70B',60,180]];
 const vendorView=take(0,'cream vendorTest',
  header('Phison server benchmark &nbsp; / &nbsp; Concurrent users','Phison’s H200 test went from 20 to 100 users','Phison tested eight GPUs per server. Each row compares the same hardware with aiDAPTIV off and on.')+
