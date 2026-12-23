@@ -49,7 +49,7 @@
 .deck-footer button,.iconBtn{height:47px;min-width:48px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:11px;transition:background .2s,opacity .2s}
 .deck-footer button:hover,.iconBtn:hover{background:var(--mute)}.deck-footer .next{background:var(--amber);color:var(--ink);font-weight:650;padding:0 19px;min-width:122px}.next:hover{background:var(--cream)!important}.deck-footer button:disabled{opacity:.33;cursor:default}
 #overview{padding:0 13px}.slide-number{font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}.slide-number span{color:#bcb8b3}.rule{width:1px;height:24px;background:#565552;margin:0 10px}.deck-footer .title{font-weight:500;color:#d8d1c7;max-width:455px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spacer{flex:1}.steps{display:flex;gap:5px;align-items:center;margin-right:18px}.steps button{min-width:0;width:31px}.steps button:after{content:"";height:7px;width:100%;border-radius:9px;background:#5b5b5a}.steps .past:after{background:var(--paper)}.steps .here:after{background:var(--amber)}.progress-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:#ffffff15}.progress-bar span{display:block;background:var(--amber);height:100%;transition:width .45s var(--curve)}
-.hiddenNav .deck-footer{opacity:0;pointer-events:none}.hiddenNav .deck-footer:focus-within{opacity:1;pointer-events:auto}.overlay{position:absolute;inset:0;z-index:10;background:#151515ee;color:var(--paper);padding:45px 75px;display:none;backdrop-filter:blur(10px)}.overlay.open{display:block}.overlayHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.overlay h3{font-size:40px}.indexGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.indexGrid button{text-align:left;display:flex;gap:17px;align-items:center;font-size:21px;font-weight:550;padding:10px 20px;height:100px;border-radius:14px;background:var(--slate)}.indexGrid .ix{color:var(--amber);font-family:var(--head);font-weight:700;font-size:28px}.indexGrid button:hover,.indexGrid button.active{background:var(--amber);color:var(--ink)}.indexGrid button:hover .ix,.indexGrid button.active .ix{color:var(--ink)}.keys{display:flex;align-items:center;justify-content:center;gap:23px;margin-top:33px;font-size:19px}.keys b{color:var(--amber)}#playPause{display:none}#playPause.shown{display:flex}#playPause span{font-size:17px;font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}.still *{animation:none!important;transition:none!important}
+.hiddenNav .deck-footer{opacity:0;pointer-events:none}.hiddenNav .deck-footer:focus-within{opacity:1;pointer-events:auto}.overlay{position:absolute;inset:0;z-index:10;background:#151515ee;color:var(--paper);padding:45px 75px;display:none;backdrop-filter:blur(10px)}.overlay.open{display:block}.overlayHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.overlay h3{font-size:40px}.indexGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.indexGrid button{text-align:left;display:flex;gap:17px;align-items:center;font-size:21px;font-weight:550;padding:10px 20px;height:82px;border-radius:14px;background:var(--slate)}.indexGrid .ix{color:var(--amber);font-family:var(--head);font-weight:700;font-size:28px}.indexGrid button:hover,.indexGrid button.active{background:var(--amber);color:var(--ink)}.indexGrid button:hover .ix,.indexGrid button.active .ix{color:var(--ink)}.keys{display:flex;align-items:center;justify-content:center;gap:23px;margin-top:33px;font-size:19px}.keys b{color:var(--amber)}#playPause{display:none}#playPause.shown{display:flex}#playPause span{font-size:17px;font-variant-numeric:tabular-nums}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}.still *{animation:none!important;transition:none!important}
 
 
 .take{position:absolute;inset:0;padding:63px 84px 80px}.take[hidden]{display:none!important}.animated .take>.cap,.animated .take>h2,.animated .take>.lede{animation:rise .55s var(--curve) both}.take>.lede{font-size:25px}.refs{position:absolute;left:85px;top:780px;display:flex;align-items:center;gap:25px;line-height:1.35;font-size:18px;z-index:5}.refs span{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:16px}.refs a{font-weight:500;color:var(--mute);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.coal .refs a{color:var(--soft)}.refs a:hover{color:#964900}.coal .refs a:hover{color:var(--amber)}.method{text-align:right;font-size:18px;color:var(--soft)}.takeaway{font-weight:550;font-size:24px}
@@ -71,6 +71,19 @@
 .loadMath{display:grid;grid-template-columns:1.04fr 1fr 1fr 1.09fr;gap:26px;align-items:center;height:190px}.loadCell{position:relative;text-align:center;display:flex;flex-direction:column;justify-content:center;height:100%;border-top:2px solid var(--border);border-bottom:2px solid var(--border);font-size:22px;font-weight:500}
 .loadCell i{position:absolute;left:-34px;top:48px;font:550 58px/1 var(--head);color:var(--mute)}.loadCell b{font:750 80px/1.12 var(--head);letter-spacing:-.06em;margin-bottom:8px}.loadCell:last-child{background:var(--amber);border:0;border-radius:var(--radius)}.loadCell:last-child i{left:-57px}
 .peakPlan{display:grid;grid-template-columns:460px 1fr;gap:50px;align-items:center;padding:35px 43px;border-radius:var(--radius);background:var(--ink);color:var(--paper);min-height:215px}.peakNumber{font-weight:550;font-size:25px}.peakNumber .cap{color:var(--amber);margin-bottom:12px}.peakNumber strong{font:750 78px/1 var(--head);color:var(--amber);letter-spacing:-.05em}.peakTest{border-left:1px solid #777;padding-left:42px}.peakTest p{margin-top:8px;color:var(--soft);font-size:23px}
+
+.retention>.lede,.acceptance>.lede{font-size:23px}
+.driveLegend,.yearLine>div:first-child,.moneyLine{display:flex;align-items:center;justify-content:space-between}.driveLegend{gap:23px;margin-bottom:17px}
+.driveLegend b{font:720 31px var(--head);letter-spacing:-.03em;margin-right:auto}.driveLegend span{font-size:19px;font-weight:500;display:flex;align-items:center;gap:9px}
+.driveLegend span:before{content:"";width:19px;height:15px;border-radius:3px;background:var(--amber)}.driveLegend span:nth-child(3):before,.fileMeter i+i{background:var(--ink)}.driveLegend span:last-child:before,.fileMeter{background:#ded9d1}
+.yearLine{padding:12px 0 15px;border-top:1.5px solid var(--border);font-size:24px;font-weight:550}.yearLine b{font:710 26px var(--head);letter-spacing:-.03em}.yearLine small{font:500 19px var(--body);color:var(--mute)}
+.fileMeter{display:flex;margin-top:9px;height:29px;overflow:hidden;border-radius:6px}.fileMeter i{width:var(--fraction);background:var(--amber);transform-origin:left}.animated .fileMeter i{animation:sweep .6s var(--curve) var(--delay) both}.animated .fileMeter i+i{animation-delay:calc(var(--delay) + .42s)}
+.backupCard,.testPlan{background:var(--ink);color:var(--paper);padding:36px 39px;border-radius:var(--radius)}.backupCard .cap,.testPlan .cap{color:var(--amber);font-size:17px;letter-spacing:1.6px}
+.backupCard h3{color:var(--amber);font-size:67px;letter-spacing:-.05em;margin-top:13px}.backupCard p{font-size:22px;margin-top:7px}.backupCard hr{border:none;border-top:2px solid var(--mute);margin:21px 0}.backupCard b{font:720 26px var(--head);letter-spacing:-.035em}.diskNote{text-align:right;color:var(--mute);font-size:18px}
+.moneyPanel{padding:37px 41px;border-radius:var(--radius);background:var(--paper);color:var(--ink)}.moneyPanel .cap{color:var(--ink);font-size:17px;letter-spacing:1.7px}.moneyPanel p{font-size:23px;line-height:1.4;margin:18px 0 22px}.moneyLine{padding:15px 0;border-top:2px solid var(--border);font-size:23px}.moneyLine b{font:740 40px var(--head);letter-spacing:-.035em}
+.noCash{background:var(--amber);margin:15px -41px -37px;padding:28px 41px;border-radius:0 0 var(--radius) var(--radius)}.noCash h3{font-size:30px}.noCash p{margin:9px 0 0}
+.passChecks{display:grid;gap:26px}.passChecks h3{font-size:31px}.passChecks p{font-size:22px;margin-top:7px}.testPlan h3{font-size:31px;margin:20px 0}.testPlan ol{padding-left:28px;font-size:22px;line-height:1.36}.testPlan li{padding-left:5px;margin-top:16px}.testPlan li::marker{color:var(--amber);font-weight:650}
+
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -288,27 +301,26 @@ const benchView=take(2,'coal inference',
  ${benchData.map(([name,detail,value],i)=>`<div class="speedRow"><div><h3>${name}</h3><p>${detail}</p></div><div class="speedScale"><i style="width:${value/2}%;--delay:${160+i*230}ms"></i></div><b>${value.toFixed(2)}</b></div>`).join('')}`,'speedChart')+
  pos(84,603,1432,`<b>${(benchData[1][2]/benchData[0][2]).toFixed(2)}×</b><span>The RTX 5070 Ti generated text at nearly twice the rate. The runs used different software builds and did not measure receipt throughput or the effect of aiDAPTIV.</span>`,'benchCall enter','--delay:850ms')+
  refs('perf')+pos(951,781,562,'Llama 2 7B · Q4_0 · tg128 · CUDA','method'));
-const pilotSize=take(3,'cream pilotSize',
+const pilotSize=take(0,'cream pilotSize',
  header('Pilot recommendation &nbsp; / &nbsp; Planning assumptions','Start with Lite for 5,000 receipts a month','If a new PC is needed, test Lite with the 4-bit 7B model before paying for the standard version.')+
  pos(84,276,1432,`<div class="loadMath">
  ${[['5,000','receipts per month'],['22','working days'],['8','hours per day'],['28.4','receipts per hour']].map(([n,unit],i)=>`<div class="loadCell enter" style="--delay:${i*240}ms">${i?'<i>'+(i===3?'≈':'÷')+'</i>':''}<b>${n}</b><span>${unit}</span></div>`).join('')}</div>`)+
  pos(84,506,1432,`<div class="peakNumber">${cap('Illustrative peak')}<strong>100</strong> receipts/hour</div><div class="peakTest"><h3>Can Finance finish on time?</h3><p>Replay a busy hour with up to 10 users. Check errors and waiting time. If the GPU is the bottleneck, repeat the test on the standard PC.</p></div>`,'peakPlan enter','--delay:1050ms')+
  pos(84,761,1432,'The model may fit in GPU memory. Check whether the AI cache helps as more users join.','small'));
-scene('options','Which PC fits the pilot?','cream',4,baselineView+specView+benchView+pilotSize);
 const vendorRows=[['RTX 6000 Ada','GPT-OSS-120B',10,40],['RTX PRO 6000','GPT-OSS-120B',20,60],['H200','Llama 3.3 70B',20,100],['B300','Llama 3.3 70B',60,180]];
-const vendorView=take(1,'cream vendorTest',
- header('Phison server benchmark &nbsp; / &nbsp; Concurrent users','The H200 test went from 20 to 100 users','Phison tested eight GPUs per server. Each row compares the same hardware with aiDAPTIV off and on.')+
+const vendorView=take(0,'cream vendorTest',
+ header('Phison server benchmark &nbsp; / &nbsp; Concurrent users','Phison’s H200 test went from 20 to 100 users','Phison tested eight GPUs per server. Each row compares the same hardware with aiDAPTIV off and on.')+
  pos(82,266,882,`<div class="userLine userHead"><span>GPU / MODEL</span><div><i></i> Without <i></i> With aiDAPTIV</div><span>USERS</span></div>
  ${vendorRows.map(([gpu,model,a,b],i)=>`<div class="userLine ${i===2?'focusRun':''}"><div><b>${gpu}</b><small>${model}</small></div>
  <div class="testScale"><i style="width:${a/1.8}%;--delay:${i*150}ms"></i><i style="width:${b/1.8}%;--delay:${210+i*150}ms"></i></div><div class="userOut">${a} → ${b}</div></div>`).join('')}`,'userChart')+
  pos(1005,261,512,`<div class="vendorCard">${cap('H200 × 8 &nbsp; / &nbsp; Llama 3.3 70B')}<h3>20 → 100</h3><p>concurrent users</p><hr><b>7.4 s → 8.3 s</b><p>Time to first token rose by 0.9 seconds at the higher load.</p></div>`,'enter','--delay:680ms')+
- pos(84,707,1432,'More people could use the server at once. We still need to test receipts per hour on each PC.','takeaway')+
+ pos(84,707,1432,'The server handled five times as many users. We still need a separate test for receipts per hour.','takeaway')+
  refs('capacity'));
-scene('traffic','Peak traffic and server tests','cream',2,
+scene('traffic','Quiet hour vs peak hour','cream',1,
  take(0,'cream',
  header('Capacity test &nbsp; / &nbsp; Illustrative traffic','Can we clear the year-end rush?','Assume the same processing rate of 60 receipts per hour in both tests.')+
  pos(80,259,1440,`<svg viewBox="0 0 1440 500" id="fallback"></svg><video playsinline muted preload="auto" aria-label="A queue develops when 100 receipts arrive in one hour and 60 are processed."></video>`,'film')+
- pos(87,784,1430,'Replay actual peak batches and time the last receipt against Finance’s deadline.','small'))+vendorView);
+ pos(87,784,1430,'A system sized for 100 receipts an hour would use only 20% of that capacity in the quiet hour.','small')));
 
 
 const figure=svg(30,30,'<circle cx="16" cy="8" r="6.3" fill="currentColor"/><path d="M4 28v-3c0-6 5-9 12-9s12 3 12 9v3Z" fill="currentColor"/>');
@@ -326,49 +338,87 @@ scene('memory','The 100-seat room','coal',5,
  seq(100,i=>pos(0,0,30,figure,'guest')),'rooms')+
  pos(85,692,1430,'<h3></h3><p></p>','explainRoom')+
  refs('tiers','abs','kv')+pos(917,781,594,'One seat represents a piece of model state.','method'));
-const storageView=take(0,'coal capacityPlan',
+const storageView=take(1,'coal capacityPlan',
  header('Pilot sizing &nbsp; / &nbsp; Storage','Where do the receipts go?')+
  pos(86,216,675,`<div class="storageEstimate">${cap('Planning estimates')}<h3>10 GB <small>per month</small></h3>
  <p>5,000 receipts × 2 MB each</p>
  <div class="storageSum"><b>360 GB</b> for one year</div>
  <p>10 GB × 12 months × 3 copies. Keep originals and working files on site, with a separate backup.</p>
- <hr><strong>10 simultaneous users</strong><p>Start with one GPU workstation. Test a 4‑bit 7B model at peak load.</p></div>`)+
+ <hr><strong>Up to 10 users at once</strong><p>Simulate 1, 5 and 10 users on one workstation. Replay 100 receipts in the busiest hour.</p></div>`)+
  pos(805,205,707,`<div class="driveBlock">${cap('ABS Lite workstation')}
  <div class="drive">${icon('db',44)}<div><h3>1 TB NVMe</h3><p>Primary drive for files and applications</p></div></div>
  <div class="drive">${icon('cpu',44)}<div><h3>320 GB AI100E</h3><p>Dedicated AI cache. Exclude it from the space available for receipts.</p></div></div>
  <div class="scaleOut"><b>Optional enterprise storage</b><p>Phison’s storage server supports scheduled snapshots, automatic rebuilds and data rebalancing.</p></div></div>`,'enter','--delay:200ms')+
  refs('abs','flash','storage'));
-const partnerView=take(2,'coal partners',
- header('Implementation &amp; support','Who helps when a claim gets stuck?')+
+const partnerView=take(1,'coal partners',
+ header('Implementation &amp; support','Where will the team get support?')+
  pos(85,225,845,
- row('server','MaiStorage in Malaysia','MaiStorage resells Phison products locally. Ask its team to size the storage and quote the pilot.',40)+
+ row('server','MaiStorage in Malaysia','As Phison’s local reseller, MaiStorage is the first contact for sizing, a Malaysian quote and a support plan.',40)+
  row('cpu','Phison technical support','Phison helps set up aiDAPTIV+, troubleshoot issues, adjust firmware and tune performance.',200)+
  row('person','Finance and IT','Finance resolves disputed amounts. IT checks failed imports, manages access and escalates platform issues.',360),'responsibilities')+
  pos(967,210,550,`<div class="scopeBox">${cap('Agree before launch')}<h3>What goes into the contract?</h3><ul><li>On-site engineering days and training</li><li>Review screen and accounting integration</li><li>Support hours, response targets and escalation contacts</li></ul></div>`,'enter','--delay:460ms')+
  refs('partner','support'));
-const comparisonTable=take(1,'cream delivery',
- header('Deployment options','Who builds and runs the workflow?','Both routes keep data on site. Compare the engineering work and ongoing support each one needs.')+
+const comparisonTable=take(0,'cream delivery',
+ header('Deployment options','Who builds and runs the workflow?','A GPU can run the model on site. Who connects it to accounting and supports Finance after launch?')+
  pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>IT team and software partner</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
  ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
- pos(86,770,1435,'The ABS workstation is a pilot option. Phison quotes the enterprise platform separately.','small'));
-const priceView=take(3,'coal pricingView',
+ pos(86,770,1435,'A local team can help with setup, integration and ongoing support. Agree on the scope with MaiStorage.','small'));
+const priceView=take(0,'coal pricingView',
  header('Year-one budget &nbsp; / &nbsp; Planning estimate','What would the full rollout cost?')+
  pos(86,223,657,`<div class="rateList">${cap('Phison’s pricing model')}
- ${[['Hardware','One-time purchase. Size the server after the load test.'],['Phison HCI','Annual software subscription per GPU.'],['Wren AI, if selected','Annual subscription per concurrent session for reporting. Excluded from this pilot.']].map(([k,v],i)=>`<div class="rateItem enter" style="--delay:${i*170}ms"><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>`)+
+ ${[['Hardware','One-time purchase. Request a server and storage quote after the load test.'],['Phison HCI','Annual licence per GPU. Ask Phison for the rate and confirm the GPU count.'],['Wren AI, if selected','Excluded from the pilot (RM0). For reporting, request an annual quote per concurrent session.']].map(([k,v],i)=>`<div class="rateItem enter" style="--delay:${i*170}ms"><h3>${k}</h3><p>${v}</p></div>`).join('')}</div>`)+
  pos(770,208,747,`<div class="estimateBox">${cap('Illustrative budget &nbsp; / &nbsp; Malaysia')}<h3>RM80k–250k</h3>
  ${[['Server and storage',30,80],['Setup and integration',30,120],['Software and support',20,50]].map(([n,lo,hi],i)=>`<div class="costRow"><div>${n}</div><b>RM${lo}k–${hi}k</b><div class="costTrack"><div class="costFill" style="width:${(hi-lo)/1.25}%;margin-left:${lo/1.25}%;--delay:${i*180}ms"></div></div></div>`).join('')}
- <div class="caution">Request a local, itemised quote. This estimate is for a wider rollout, separate from the pilot PC.</div></div>`)+refs('pricing'));
-const valueView=take(4,'coal valueView',
- header('Pilot decision &nbsp; / &nbsp; Acceptance test','Which option earns a rollout?')+
- pos(86,227,650,`<div class="savings">${cap('Potential time saved &nbsp; / &nbsp; Example')}<div class="savingMath">If <b>1,000</b> claims per month each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div><p>Finance can use that time for other work. Cash savings depend on costs avoided, such as overtime.</p></div>`)+
- pos(779,207,734,`<div class="pilotCheck">${cap('Lite vs standard &nbsp; / &nbsp; Proposed test')}
- <h3>Same receipts. Same rules.</h3>
- <p>Test Lite with aiDAPTIV off and on at 1, 5 and 10 users. For a GPU upgrade test, keep OCR, the model and cache settings the same.</p>
- <ul><li>Count amount errors using Finance’s verified totals.</li><li>Measure receipts per hour and the wait for the slowest 5% of claims.</li><li>Check review time and the full local cost, including support.</li></ul></div>`,'enter')+
- pos(85,766,1430,'Choose the lowest-cost option that meets Finance’s accuracy and turnaround targets.','takeaway'));
-scene('budget','Storage, support and cost','cream',5,storageView+comparisonTable+partnerView+priceView+valueView);
+ <div class="caution">Planning allowances for a wider rollout. Phison quotes the platform separately. The pilot PC is excluded.</div></div>`)+refs('pricing'));
+
+// Annual volumes use decimal GB, with the backup on a separate device.
+const perCopyGB=5000*2*12/1000;
+const retentionView=take(2,'cream retention',
+ header('Pilot sizing &nbsp; / &nbsp; Three-year storage plan','Will the 1 TB drive last three years?','At 5,000 receipts a month, each copy grows by 120 GB a year. Keep two copies on the PC and back up to a separate device.')+
+ pos(84,281,892,`<div class="driveLegend"><b>Lite file drive</b><span>Originals</span><span>Working copy</span><span>Unused</span></div>
+ ${[1,2,3].map(year=>{
+  const one=perCopyGB*year;
+  return `<div class="yearLine"><div><span>Year ${year}</span><b>${one*2} GB <small>of 1,000 GB</small></b></div><div class="fileMeter" style="--fraction:${one/10}%;--delay:${year*390-330}ms"><i></i><i></i></div></div>`
+ }).join('')}`,'drivePlan')+
+ pos(1010,263,506,`<div class="backupCard">${cap('Separate backup')}<h3>${perCopyGB*3} GB</h3>
+ <p>One backup copy after three years</p><hr><b>720 GB + 360 GB = 1.08 TB</b><p>All three copies together exceed the capacity of the Lite drive.</p></div>`,'enter','--delay:1250ms')+
+ pos(84,672,1432,'<strong>280 GB remaining</strong><span>Allow for the operating system, models, logs and growth. Check free space before committing to three years of retention.</span>','gapResult enter','--delay:1640ms')+
+ refs('abs')+pos(640,782,875,'Planning example · 2 MB per receipt · 320 GB AI cache excluded','diskNote'));
+
+const valueView=take(1,'coal valueView',
+ header('Business case &nbsp; / &nbsp; Illustrative savings','What is the time saved worth?')+
+ pos(86,226,652,`<div class="savings">${cap('Monthly review time')}<div class="savingMath">If <b>1,000 of 5,000 claims</b> each take<br><b>3 fewer minutes</b> to review…</div><div class="saved"><strong>50</strong> hours a month</div>
+ <p>1,000 × 3 minutes ÷ 60 = 50 hours. Finance can spend that time checking exceptions.</p></div>`)+
+ pos(780,211,735,`<div class="moneyPanel">${cap('Example · RM30 per overtime hour')}<p>Suppose all 50 hours replace paid overtime.</p>
+ <div class="moneyLine"><span>50 hours × RM30</span><b>RM1,500</b></div>
+ <div class="moneyLine"><span>Over 12 months</span><b>RM18,000</b></div>
+ <div class="noCash"><h3>What if overtime stays the same?</h3><p>Finance still gains 50 hours of capacity. The direct cash saving is RM0.</p></div></div>`,'enter','--delay:930ms')+
+ pos(85,750,1430,'Even RM18,000 would cover only part of the first-year rollout. Verify overtime and costs before expanding.','takeaway'));
+
+const acceptanceView=take(2,'cream acceptance',
+ header('Acceptance test &nbsp; / &nbsp; Proposed criteria','How will we know the pilot worked?','Agree on the targets with Finance before testing. Compare manual and assisted reviews on the same unseen receipts.')+
+ pos(85,268,818,`<div class="passChecks">
+ ${row('clock','Less time per claim','Average review time falls below the measured manual baseline, including corrections.',120)}
+ ${row('shield','At least the same accuracy','Catch at least as many invalid claims, with no increase in false flags or incorrect amounts.',320)}
+ ${row('receipt','Meet the peak deadline','Replay 100 receipts in one hour. Track the slowest 5% and finish the last claim by Finance’s cutoff.',520)}
+ </div>`)+
+ pos(951,261,565,`<div class="testPlan">${cap('Controlled comparison')}<h3>Same receipts. Same rules.</h3>
+ <ol><li>Simulate 1, 5 and 10 users. Run Lite with aiDAPTIV off and on.</li><li>Keep OCR, model and cache settings fixed when comparing PCs.</li><li>Compare local costs, including integration and support.</li></ol></div>`,'enter','--delay:680ms')+
+ pos(85,755,1430,'Choose the lowest-cost setup that passes all three checks. If none passes, revise the pilot or stop.','takeaway'));
 
 
+scene('serverTest','Phison’s H200 benchmark','cream',1,vendorView);
+scene('deployment','Deployment and support','cream',2,comparisonTable+partnerView);
+scene('options','Compare the hardware','cream',3,baselineView+specView+benchView);
+scene('sizing','Pilot load and storage','cream',3,pilotSize+storageView+retentionView);
+scene('pilot','An eight-week pilot','cream',3,
+ header('Pilot plan &nbsp; / &nbsp; Proposed timing','Eight weeks to test the case')+
+ pos(86,211,1428,[['01','Weeks 1–2','Measure','Finance labels past claims. Record current review time and errors.'],['02','Weeks 3–6','Run in shadow','Test 1, 5 and 10 users. Compare assisted and manual review on matched receipts. No live payments.'],['03','Weeks 7–8','Decide','Review the results, peak delays and the full quote. Expand, revise or stop.']].map(([n,w,t,d],i)=>`<div class="phase"><div class="phaseHead"><span>${n}</span>${w}</div><h3>${t}</h3><p>${d}</p></div>`).join(''),'phases')+
+ pos(85,533,1430,`<div class="measures">${cap('Scorecard &nbsp; / &nbsp; Compare with manual review on a held-out sample')}
+ <div class="measureGrid"><div><b>Minutes per claim</b><p>Test the four-minute assumption. Include time spent on corrections.</p></div>
+ <div><b>Invalid claims caught</b><p>Of all invalid claims, what share did reviewers catch?</p></div>
+ <div><b>Valid claims flagged</b><p>Of all valid claims, what share did reviewers flag by mistake?</p></div></div></div>`,'score'));
+scene('economics','Cost and acceptance test','cream',3,priceView+valueView+acceptanceView);
 scene('risks','What could go wrong?','cream',2,
  header('Risks &amp; controls','What could go wrong?')+
  pos(84,210,815,[
@@ -379,13 +429,6 @@ scene('risks','What could go wrong?','cream',2,
  ['scale','Cost overruns','Agree scope and review costs at each phase.']
  ].map(([i,t,d],j)=>row(i,t,d,j*140)).join(''),'riskRows')+
  pos(959,201,556,`<div class="riskPanel">${cap('Our biggest uncertainty')}<h3>5,000 × 4 minutes</h3><p>Count eligible claims and time a representative sample. Either number could be wrong.</p>${cue(1,'<hr>'+cap('The 2023 trial')+'<h3>Why did it fail?</h3><p>Interview users and review available logs. Turn each documented failure into a pilot test.</p>')}</div>`));
-scene('pilot','An eight-week pilot','cream',3,
- header('Pilot plan &nbsp; / &nbsp; Proposed timing','Eight weeks to test the case')+
- pos(86,211,1428,[['01','Weeks 1–2','Measure','Finance labels past claims. Record current review time and errors.'],['02','Weeks 3–6','Run in shadow','Compare assisted and manual reviews on matched receipts. No live payments.'],['03','Weeks 7–8','Decide','Review the results, peak delays and the full quote. Expand, revise or stop.']].map(([n,w,t,d],i)=>`<div class="phase"><div class="phaseHead"><span>${n}</span>${w}</div><h3>${t}</h3><p>${d}</p></div>`).join(''),'phases')+
- pos(85,533,1430,`<div class="measures">${cap('Scorecard &nbsp; / &nbsp; Compare with manual review on a held-out sample')}
- <div class="measureGrid"><div><b>Minutes per claim</b><p>Test the four-minute assumption. Include time spent on corrections.</p></div>
- <div><b>Invalid claims caught</b><p>Of all invalid claims, what share did reviewers catch?</p></div>
- <div><b>Valid claims flagged</b><p>Of all valid claims, what share did reviewers flag by mistake?</p></div></div></div>`,'score'));
 scene('close','The pilot decision','sun',1,
  pos(87,76,530,brand())+
  pos(86,235,850,cap('Decision requested')+big('One Finance lead.<br>One branch.<br>KL headquarters.',74)+
@@ -434,11 +477,11 @@ function showRush(svg,t){
 }
 
 const roomsText=[
- ['40 seats in use','The GPU keeps the data it needs right now in fast memory. The room sizes are illustrative.'],
- ['All 100 seats taken','More sessions can fill fast memory. The 20 white figures represent cached context the model is using less often.'],
+ ['40 seats in use','A GPU can train or run a model. We run an existing model. Each active request takes up space in GPU memory.'],
+ ['All 100 seats taken','More requests fill the room. The 20 white figures show context the model uses less often. Can we move it out?'],
  ['Stage in RAM','On supported systems, aiDAPTIV can move cached context to system RAM. Here, that frees 20 seats in GPU memory.'],
  ['Retain on flash','The dedicated SSD can retain this context, called the key/value (KV) cache, for reuse. The GPU still does the computation.'],
- ['Bring it back','Moving context back takes time. Test whether the extra capacity helps our receipt workload before paying for it.']
+ ['Bring it back','Restoring context takes time. How many more users can share the same server, and how long will they wait?']
 ];
 function room(p){
  const [head,copy]=roomsText[beat];
@@ -496,7 +539,12 @@ scale();addEventListener('resize',scale);
 function nav(){
  const s=registry[idx];
  $('.slide-number').innerHTML=num(idx+1)+' <span>/ '+num(total)+'</span>';
- $('.title').textContent=({options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation','Pilot recommendation'],traffic:['Quiet hour vs peak hour','Phison server benchmark'],budget:['Storage for the pilot','Two on-site options','Implementation and support','Year-one cost','Pilot comparison']})[s.key]?.[beat]||s.title;
+ $('.title').textContent=({
+  deployment:['Two on-site options','Implementation and support'],
+  options:['Gaming desktop vs Lite','Lite vs standard','GPU text generation'],
+  sizing:['Pilot recommendation','Monthly and annual storage','Three-year storage plan'],
+  economics:['Year-one cost','Time and cash savings','Pilot acceptance test']
+ })[s.key]?.[beat]||s.title;
  $('.steps').innerHTML=s.beats.length>1?s.beats.map((label,j)=>`<button aria-label="Cue ${j+1}" title="Cue ${j+1}" data-step="${j}" class="${j===beat?'here':j<beat?'past':''}"></button>`).join(''):'';
  $('#prev').disabled=!cursor;$('#next').innerHTML=cursor===all.length-1?'Restart '+icon('replay',24):'Next '+icon('next',25);
  $('#playPause').classList.toggle('shown',s.key==='traffic'&&beat===0);
@@ -603,7 +651,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
   $('.stamp',p).textContent=returned?'DETAILS REQUESTED':'APPROVED   RM70';
   $('.approvedMsg',p).textContent=returned?'Returned to the employee. No entry goes to accounting.':'Finance records its RM70 decision in the test log.';
  }
- if(s.key==='budget'&&b===4)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
+ if(s.key==='economics'&&b===1)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
  if(s.key==='memory')room(p);
