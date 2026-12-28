@@ -148,9 +148,13 @@
 .yearSummary{height:832px;padding:75px 55px}.yearSummary output{display:block;font:750 82px/1.1 var(--head);letter-spacing:-.06em;margin:23px 0 31px;white-space:nowrap}
 .costSplit{display:flex;height:16px;background:var(--cream);border-radius:20px;overflow:hidden;margin-bottom:30px}.costSplit i{background:var(--amber);transition:width .4s var(--curve);border-right:4px solid var(--ink)}
 .subtotal{display:flex;align-items:center;gap:15px;font-size:23px;margin:17px 0}.subtotal i{width:16px;height:16px;background:var(--amber);border-radius:50%}.subtotal:last-child i{background:var(--cream)}.subtotal b{margin-left:auto;font:700 28px var(--head)}
-.storageDetail{margin-top:47px;border-top:1.5px solid #6a645d;padding-top:33px}.storageDetail h3{font-size:30px;display:flex;align-items:center;gap:17px}.storageDetail h3 svg{color:var(--amber)}.storageDetail p{font-size:21px;color:var(--soft);margin:13px 0 26px}
-.diskSplit,.diskNames{display:grid;grid-template-columns:2fr 1fr;grid-gap:4px}.diskSplit b{font:700 22px var(--head);padding:12px 18px;background:var(--paper);color:var(--ink);border-radius:8px 0 0 8px}.diskSplit b+b{background:var(--tan);border-radius:0 8px 8px 0}
-.diskNames{font-size:17px;color:var(--soft);margin-top:8px}.volume{font-size:20px;margin-top:24px}.volume b{color:var(--amber)}
+.fixedPlan{grid-template-columns:44px 1fr}
+.feeDetail{margin:7px 0 42px 31px;color:var(--soft);font-size:20px}
+.feeDetail div{display:flex;justify-content:space-between;margin-top:12px}
+.feeDetail b{font-weight:550}
+.yearTotal{padding-top:33px;border-top:1px solid #706c68}
+.yearSummary .yearTotal output{font-size:60px;margin-top:12px}
+.yearSummary #upfront{color:var(--amber)}
 .costAssumptions{position:absolute;bottom:41px;left:55px;font-size:18px;color:var(--soft)}
 .budget .refs{gap:18px;font-size:17px;left:84px;top:774px}
 
@@ -179,6 +183,27 @@
 .liteOngoing p{font-size:22px;line-height:1.4;margin-top:8px;letter-spacing:0}
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
+// Time saved is counted once, only when it actually displaces paid hours.
+const money=n=>'RM'+n.toLocaleString('en-US',{maximumFractionDigits:2});
+const claimsCase=(()=>{
+ const volume=5000, minutes=4, target=3.4, hours=176, salary=4400;
+ const rate=salary/hours, overtime=30, rework=0.02, goal=0.01, correctionMinutes=10;
+ const saved=volume*Math.round((minutes-target)*60)/3600;
+ const review=volume*minutes/60*rate, fixes=volume*rework*correctionMinutes/60*rate;
+ const monthly=saved*overtime;
+ return {volume,minutes,target,saved,rate,overtime,monthly,gross:monthly*12,
+   review:Math.round(review),fixes:Math.round(fixes),total:Math.round(review+fixes),
+   fewer:Math.round(volume*(rework-goal)),overhead:1200};
+})();
+function evaluatePlan(upfront,fees){
+ const running=fees+claimsCase.overhead;
+ const annual=claimsCase.gross-running;
+ const gain=annual*3-upfront;
+ const months=annual>0?upfront*12/annual:Infinity;
+ return {upfront,fees,running,annual,gain,months,first:upfront+running,
+  roi:(100*gain/(upfront+3*running)).toFixed(1)};
+}
+
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const ink='#262626',ivory='#fbf8f3',sand='#fde7cc',orange='#f6921e',grey='#d8d1c7';
 const paths={
@@ -301,10 +326,10 @@ scene('math','The manual workload','cream',5,
 scene('labour','Monthly labour cost','coal',3,
  header('Monthly baseline &nbsp; / &nbsp; Planning example','What does that time cost?')+
  pos(85,224,1430,
- cue(0,'<div><h3>Routine review</h3><p>20,000 minutes ÷ 60 × RM25 per hour</p></div><strong>RM8,333</strong>','labourLine')+
- cue(1,'<div><h3>Rework brings the total to RM8,750</h3><p>2% × 5,000 claims = 100 corrections of 10 minutes each.</p></div><strong>+ RM417</strong>','labourLine')+
- cue(2,'<div><h3>Pilot target · 50 hours back for Finance</h3><p>Saving 3 minutes on 1,000 claims frees 50 hours a month.</p><p>Cash savings depend on lower overtime or other spending.</p></div><div><strong>RM1,250</strong><small>of staff time per month</small></div>','labourLine recovered'),'labourLines')+
- pos(86,762,1430,'Finance associate · Assumed salary RM4,400 ÷ 176 hours = RM25/hour. Corrections take extra time.','small'));
+ cue(0,'<div><h3>Routine review per month</h3><p>20,000 minutes ÷ 60 × RM25 per hour</p></div><strong>'+money(claimsCase.review)+'</strong>','labourLine')+
+ cue(1,'<div><h3>With rework, monthly staff time costs '+money(claimsCase.total)+'</h3><p>2% × 5,000 claims = 100 corrections of 10 minutes each.</p></div><strong>+ '+money(claimsCase.fixes)+'</strong>','labourLine')+
+ cue(2,'<div><h3>Pilot target · 50 hours back each month</h3><p>(4 − 3.4) minutes × 5,000 claims = 3,000 minutes saved.</p><p>50 fewer paid overtime hours × RM30/hour = RM1,500 a month.</p></div><div><strong>'+money(claimsCase.monthly)+'</strong><small>per month · '+money(claimsCase.gross)+'/year</small></div>','labourLine recovered'),'labourLines')+
+ pos(86,762,1430,'Finance associate · RM4,400 ÷ 176 hours = RM25/hour of regular staff time. Only avoided overtime counts as cash savings.','small'));
 const examples=[
  ['scan','Unclear item','HKN 1L','The merchant’s list identifies the RM30 item as beer. Finance can exclude it under the alcohol policy.'],
  ['rules','Policy limits','RM30 over','For a meal costing RM100, the system finds the RM70 cap in the policy and flags the excess for Finance.'],
@@ -385,7 +410,7 @@ const specView=take(0,'cream specs',
  ['CPU and GPU','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
  device(towerArt(orange,true),'Standard','AITPC265KF5070TI · Phison aiDAPTIV+','4,499.99',[
  ['CPU and GPU','Core Ultra 7 265KF + RTX 5070 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','2 TB NVMe + 320 GB AI100E cache']]),'devices')+
- pos(84,659,1432,'<strong>About US$1,001 more</strong><span>The standard PC upgrades the CPU and GPU and doubles file storage. VRAM and AI cache stay the same.</span>','gapResult enter')+
+ pos(84,659,1432,'<strong>Standard +US$1,001</strong><span>Start with Lite. Both have 16 GB of VRAM. Test the 100-receipt peak before paying more for Standard.</span>','gapResult enter')+
  refs('abs','standard'));
 const benchData=[['RTX 5060 Ti','Lite · 16 GB VRAM',90.94],['RTX 5070 Ti','Standard · 16 GB VRAM',176.85]];
 const benchView=take(1,'coal inference',
@@ -465,8 +490,8 @@ const acceptanceView=take(0,'cream acceptance',
  ${row('shield','Cut corrections from 2% to 1%','Catch at least as many invalid claims without increasing false flags.',320)}
  ${row('receipt','Clear the peak queue','Prepare 100 receipts within an hour with 10 users. Track the slowest 5% and the closing backlog.',520)}
  </div>`)+
- pos(951,261,565,`<div class="testPlan">${cap('Business impact')}<h3>What is the time worth?</h3>
- <ol><li>Saving 50 hours a month frees RM1,250 of staff time at RM25 an hour.</li><li>If all 50 hours replace overtime at RM30 an hour, cash savings reach RM18,000 a year.</li><li>Unchanged overtime means no direct overtime savings.</li></ol></div>`,'enter','--delay:680ms')+
+ pos(951,261,565,`<div class="testPlan">${cap('Financial check')}<h3>Did overtime fall?</h3>
+ <ol><li>Compare paid overtime before and during the pilot at the same claim volume.</li><li>At RM30 an hour, 50 fewer overtime hours save RM1,500 a month or RM18,000 a year.</li><li>If overtime stays flat, Finance gains time but there is no cash payback.</li></ol></div>`,'enter','--delay:680ms')+
  pos(85,755,1430,'Expand only when the pilot meets all three targets and the benefits justify the selected budget.','takeaway'));
 
 
@@ -487,10 +512,9 @@ scene('pilot','An eight-week pilot','cream',3,
  header('Pilot plan &nbsp; / &nbsp; Proposed timing','Eight weeks to test the case')+
  pos(86,211,1428,[['01','Weeks 1–2','Measure','One branch and KL headquarters label sample claims and measure manual review time and errors.'],['02','Weeks 3–6','Run in shadow','Test 1, 5 and 10 users with up to 100 receipts in an hour. Finance compares both workflows without live payments.'],['03','Weeks 7–8','Decide','Compare accuracy, waiting time and cost. Expand only if the pilot meets the agreed targets.']].map(([n,w,t,d],i)=>`<div class="phase"><div class="phaseHead"><span>${n}</span>${w}</div><h3>${t}</h3><p>${d}</p></div>`).join(''),'phases')+
  pos(85,533,1430,`<div class="measures">${cap('Pilot setup &nbsp; / &nbsp; One branch and headquarters')}
- <div class="measureGrid"><div><b>Workload</b><p>5,000 claims a month average 28.4 per hour over 22 eight-hour days.</p></div>
- <div><b>Hardware</b><p>Start with a compatible server or ABS Lite. Compare the same receipts with aiDAPTIV off and on.</p></div>
+ <div class="measureGrid"><div><b>Workload</b><p>Across all sites, 5,000 claims per month average 28.4 an hour over 22 eight-hour days.</p></div>
+ <div><b>Hardware</b><p>Test ABS Lite or a compatible server on the same receipts with aiDAPTIV off and on.</p></div>
  <div><b>Controls</b><p>Finance checks each decision. Approved test entries go to the accounting sandbox.</p></div></div></div>`,'score'));
-const money=n=>'RM'+n.toLocaleString('en-US');
 const devices=[
  ['Reuse server',0],['ABS Lite',Math.round(3499*4.5)],['ABS Standard',Math.round(4499.99*4.5)]
 ];
@@ -506,19 +530,18 @@ scene('budget','Year-one budget','cream',1,
  '<div class="calculator">'+
  pos(82,60,856,cap('Budget planner &nbsp; / &nbsp; Malaysia')+'<h2>Year-one budget</h2>'+
  '<div class="deviceChoice" role="group" aria-label="Choose hardware">'+devices.map(([label,price],i)=>'<button type="button" data-machine="'+i+'"><span>'+label+'</span><b>'+money(price)+'</b></button>').join('')+'</div>'+
- '<div class="fixedPlan">'+icon('lock',28)+'<div><b>Included in every setup</b><p>Integration RM12,000 · Local support RM6,000/year</p></div><strong>RM18,000</strong></div>'+
+ '<div class="fixedPlan">'+icon('lock',28)+'<div><b>Included in every setup</b><p>One-time integration RM12,000 · Annual support RM6,000</p></div></div>'+
  '<div class="pickList">'+budgetItems.map(([id,title,desc,price,annual,required])=>
  '<label class="selection" '+(required?'hidden':'')+'><input type="checkbox" id="cost-'+id+'" '+(required?'checked disabled':id==='backup'||id==='upgrade'?'checked':'')+'><span><b>'+title+'</b><small>'+desc+'</small></span><strong>'+money(price)+'</strong></label>').join('')+'</div>','buildPlan')+
- pos(1000,0,600,'<div class="billHead">'+cap('Estimated total')+'<output aria-live="polite" id="firstYear"></output><div class="costSplit"><i></i></div>'+
- '<div class="subtotal"><i></i>One-time costs<b id="upfront"></b></div><div class="subtotal"><i></i>Annual costs<b id="annual"></b></div></div>'+
- '<div class="storageDetail"><h3>'+icon('db',32)+'Receipt storage</h3><p>5,000 receipts × 2 MB = 10 GB a month</p>'+
- '<div class="diskSplit"><b>720 GB</b><b>360 GB</b></div><div class="diskNames"><span>Two local copies</span><span id="backupDetail"></span></div>'+
- '<div class="volume"><b>1.08 TB</b> for three copies over three years</div></div>'+
- '<p class="costAssumptions">Case estimates at RM4.50 per US$.<br>Excludes utilities, repairs, tax and delivery.</p>','yearSummary coal')+'</div>'+
+ pos(1000,0,600,'<div class="billHead">'+cap('Upfront investment')+'<output aria-live="polite" id="upfront"></output><div class="costSplit"><i></i></div>'+
+ '<div class="subtotal"><i></i>One-time costs<b id="onceSummary"></b></div><div class="subtotal"><i></i>Annual running costs<b id="annual"></b></div></div>'+
+ '<div class="feeDetail"><div>Support &amp; licences<b id="fees"></b></div><div>Power, cooling &amp; repairs<b>'+money(claimsCase.overhead)+'</b></div></div>'+
+ '<div class="yearTotal">'+cap('Total for year one')+'<output id="firstYear"></output></div>'+
+ '<p class="costAssumptions">Case estimates at RM4.50 per US$.<br>Excludes tax and delivery.</p>','yearSummary coal')+'</div>'+
  refs('pricing','upgrade','abs','standard').replace('Phison · platform pricing','Licensing').replace('Phison · retrofit options','Retrofit').replace('ABS Lite · US listing','ABS Lite').replace('Standard · US listing','ABS Standard'));
 
 
-let activeMachine=0;
+let activeMachine=0,plan;
 const getCost=id=>$('#cost-'+id);
 const calcPanel=$('.calculator');
 function updateEstimate(machine=activeMachine){
@@ -537,10 +560,13 @@ function updateEstimate(machine=activeMachine){
   label.querySelector('strong').textContent=blocked?(bundled?'Included':'—'):money(price);
   if(field.checked&&!blocked){if(year)annual+=price;else once+=price}
  }
- $('#backupDetail').textContent=getCost('backup').checked?'New backup':'Existing backup';
- $('.costSplit i').style.width=(100*once/(once+annual))+'%';
- $('#upfront').textContent=money(once);$('#annual').textContent=money(annual);
- $('#firstYear').textContent=money(once+annual);
+ plan=evaluatePlan(once,annual);
+ $('.costSplit i').style.width=(100*once/plan.first)+'%';
+ $('#onceSummary').textContent=$('#upfront').textContent=money(plan.upfront);
+ $('#fees').textContent=money(plan.fees);
+ $('#annual').textContent=money(plan.running);
+ $('#firstYear').textContent=money(plan.first);
+ if($('.litePayoff'))displayPlan();
 }
 let serverChoices=[true,false];
 function chooseDevice(i){
@@ -557,33 +583,39 @@ calcPanel.addEventListener('change',()=>updateEstimate());
 chooseDevice(1);
 
 
-scene('economics','Pilot success criteria','cream',1,acceptanceView);
-// A fixed example. The budget planner remains available for other configurations.
-const liteCase=(()=>{
- const fee=id=>budgetItems.find(item=>item[0]===id)[3];
- const upfront=devices[1][1]+fee('build')+fee('backup');
- const gross=50*30*12, running=fee('service')+1200;
- const annual=gross-running, gain=annual*3-upfront;
- const month=Math.ceil(12*upfront/annual);
- const roi=(100*gain/(upfront+3*running)).toFixed(1);
- return {upfront,gross,running,annual,gain,month,roi};
-})();
-const liteLine=(title,amount,detail,ms)=>'<div class="liteLine enter" style="--delay:'+ms+'ms"><div><h3>'+title+'</h3><strong>'+amount+'</strong></div><p>'+detail+'</p></div>';
-scene('returns','ABS Lite payback','coal',1,
- header('Return on investment &nbsp; / &nbsp; ABS Lite','When do we break even?')+
- pos(85,237,814,
- liteLine('Upfront cost',money(liteCase.upfront),'ABS Lite, setup, integration and backup storage.',100)+
- liteLine('Annual net savings',money(liteCase.annual),money(liteCase.gross)+' in overtime savings minus '+money(liteCase.running)+' for support, power, cooling and repairs.',310)+
- liteLine('Target correction rate','2% → 1%','50 fewer corrections per month across 5,000 claims.',520),'liteLines')+
+const returnLine=(title,id,detail,ms)=>'<div class="liteLine enter" style="--delay:'+ms+'ms"><div><h3>'+title+'</h3><strong id="'+id+'"></strong></div><p>'+detail+'</p></div>';
+scene('returns','Savings and payback','coal',1,
+ header('Return on investment &nbsp; / &nbsp; <span id="roiDevice"></span>','When do we break even?')+
+ pos(85,222,814,
+ returnLine('Upfront investment','roiUpfront','<span id="roiBasis"></span>',100)+
+ returnLine('Annual net savings','roiNet','<span id="roiFormula"></span>',310)+
+ returnLine('Target correction rate','roiRate',claimsCase.fewer+' fewer corrections per month across 5,000 claims.',520),'liteLines')+
  pos(967,0,633,'','sun','height:100%')+
  pos(1015,104,537,cap('Estimated break-even')+
- '<h3>Month <b>'+liteCase.month+'</b></h3>'+
- '<div class="liteTrack" aria-hidden="true"><i></i><b></b></div><div class="liteDates"><span>Go-live</span><span>Year 3</span></div>'+
- '<div class="liteGain enter" style="--delay:1250ms"><strong>'+money(liteCase.gain)+'</strong> total net gain<br>after 3 years <b>('+liteCase.roi+'% ROI)</b></div>'+
- '<div class="liteOngoing enter" style="--delay:1950ms"><strong>'+money(liteCase.annual/12)+'</strong> a month in net savings<p>From year 4 onward, if overtime savings continue and costs stay the same.</p></div>','litePayoff sun','--payback:'+(100*liteCase.upfront/(3*liteCase.annual))+'%')+
- pos(85,750,830,'Assumes 50 fewer paid overtime hours a month at RM30/hour.','liteBasis'));
+ '<h3 id="paybackMonth"></h3>'+
+ '<div class="liteTrack" aria-hidden="true"><i></i><b></b></div><div class="liteDates"><span>Go-live</span><span id="trackEnd"></span></div>'+
+ '<div class="liteGain enter" style="--delay:1250ms"></div>'+
+ '<div class="liteOngoing enter" style="--delay:1950ms"></div>','litePayoff sun')+
+ pos(85,743,833,'Assumes 50 fewer paid overtime hours each month at RM30/hour.','liteBasis'));
+function displayPlan(){
+ const {upfront,first,running,annual,gain,roi,months}=plan;
+ const label=activeMachine===0?'Existing server':devices[activeMachine][0];
+ $('#roiDevice').textContent=label;
+ $('#roiUpfront').textContent=money(upfront);
+ $('#roiBasis').textContent='Year one totals '+money(first)+' including '+money(running)+' in running costs.';
+ $('#roiNet').textContent=money(annual);
+ $('#roiFormula').textContent=money(claimsCase.monthly)+'/month × 12 = '+money(claimsCase.gross)+' in overtime savings, less '+money(running)+' in annual running costs.';
+ $('#roiRate').textContent='2% → 1%';
+ $('#paybackMonth').innerHTML='Month <b>'+Math.ceil(months)+'</b>';
+ const years=Math.max(3,Math.ceil(months/12));
+ $('#trackEnd').textContent='Year '+years;
+ $('.litePayoff').style.setProperty('--payback',(months/(12*years)*100)+'%');
+ $('.liteGain').innerHTML='<strong>'+money(Math.abs(gain))+'</strong> '+(gain<0?'shortfall':'net gain')+'<br>after 3 years <b>('+roi+'% ROI)</b>';
+ $('.liteOngoing').innerHTML='<strong>'+money(annual/12)+'</strong> net per month<p>'+(gain>=0?'From year 4 onward, if overtime savings continue and costs stay the same.':'Monthly savings continue to offset the initial investment beyond year 3.')+'</p>';
+}
+displayPlan();
 
-
+scene('economics','Pilot success criteria','cream',1,acceptanceView);
 scene('risks','What could go wrong?','cream',2,
  header('Risks &amp; controls','What could go wrong?')+
  pos(84,210,815,[
