@@ -154,6 +154,31 @@
 .costAssumptions{position:absolute;bottom:41px;left:55px;font-size:18px;color:var(--soft)}
 .budget .refs{gap:18px;font-size:17px;left:84px;top:774px}
 
+
+.roiInputs,.cashRegion{font-size:21px;line-height:1.35}
+.hoursLabel,.cashTitle b{font-size:25px;font-weight:600;letter-spacing:-.02em}
+.scenario,.grossLine,.baseLine,.costInput,.cashTitle{display:flex;align-items:center;justify-content:space-between}
+.scenario{gap:9px;margin:12px 0}
+.roiInputs button{color:var(--paper);font:600 21px var(--head);cursor:pointer;background:#424242;border:0;border-radius:10px}
+.scenario button{flex:1;height:50px}
+.roiInputs button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--amber)}
+.roiInputs button[aria-pressed=true]{background:var(--amber);color:var(--ink)}
+.roiInputs button:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.grossLine,.baseLine,.costInput{height:53px;border-top:1px solid #555}
+.grossLine strong,#netAnnual{color:var(--amber);font-weight:600}
+.spin{display:grid;grid-template-columns:36px 120px 36px;align-items:center;text-align:center;font-weight:600}
+.spin button{height:36px;border-radius:50%;font-size:24px}
+.spin button:disabled{opacity:.38;cursor:default}
+#cashPlot{height:277px;margin:7px 0 5px}
+#cashPlot svg{display:block}
+#cashPlot text{paint-order:stroke;stroke:var(--ink);stroke-width:5px;stroke-linejoin:round}
+#cashHint{color:var(--soft);font-size:21px;text-align:center;text-wrap:balance}
+.animated .cashLine{stroke-dasharray:1;animation:stroke 1s var(--curve) both}
+.roiResult{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:var(--amber);color:var(--ink);height:124px;border-radius:18px}
+.roiResult>div{padding-left:32px;font-size:21px;font-weight:500}
+.roiResult>div+div{border-left:1px solid #9a5302}
+.roiResult strong{display:block;font:750 42px/1.12 var(--head);letter-spacing:-.04em;white-space:nowrap;margin-top:5px}
+.roiFine{font-size:19px;color:var(--soft);text-align:center}
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -495,7 +520,7 @@ scene('budget','Year-one budget','cream',1,
  refs('pricing','upgrade','abs','standard').replace('Phison · platform pricing','Licensing').replace('Phison · retrofit options','Retrofit').replace('ABS Lite · US listing','ABS Lite').replace('Standard · US listing','ABS Standard'));
 
 
-let activeMachine=0;
+let activeMachine=0, currentPlan={};
 const getCost=id=>$('#cost-'+id);
 const calcPanel=$('.calculator');
 function updateEstimate(machine=activeMachine){
@@ -518,6 +543,7 @@ function updateEstimate(machine=activeMachine){
  $('.costSplit i').style.width=(100*once/(once+annual))+'%';
  $('#upfront').textContent=money(once);$('#annual').textContent=money(annual);
  $('#firstYear').textContent=money(once+annual);
+ currentPlan={once,annual};
 }
 let serverChoices=[true,false];
 function chooseDevice(i){
@@ -535,6 +561,89 @@ updateEstimate();
 
 
 scene('economics','Pilot success criteria','cream',1,acceptanceView);
+// This view reads the selected package directly from the budget.
+const signedRM=n=>(n<0?'−':n>0?'+':'')+money(Math.abs(n));
+const inputLine=(id,name,step,max,initial)=>`<div class="costInput"><span>${name}</span><div class="spin">
+ <button type="button" data-by="-1" aria-label="Decrease ${name}">−</button>
+ <output id="${id}" data-n="${initial}" data-step="${step}" data-limit="${max}">${money(initial)}</output>
+ <button type="button" data-by="1" aria-label="Increase ${name}">+</button></div></div>`;
+scene('returns','Cash return and payback','coal',1,
+ header('Return on investment &nbsp; / &nbsp; Three-year scenario','When does the system pay for itself?')+
+ pos(84,218,562,`<div class="hoursLabel">Paid overtime avoided per month</div>
+ <div class="scenario" role="group" aria-label="Overtime avoided per month">${[0,25,50].map(h=>'<button type="button" data-hours="'+h+'">'+h+' hours</button>').join('')}</div>
+ <div class="grossLine"><span>Overtime at RM30/hour</span><strong id="grossSaving"></strong></div>
+ <div class="baseLine"><span id="costBase"></span><strong id="roiOnce"></strong></div>
+ <div class="baseLine"><span>Support &amp; licences</span><strong id="roiFees"></strong></div>
+ ${inputLine('extraMonthly','Power, cooling & repairs / mo.',50,600,100)}
+ ${inputLine('extraInitial','Delivery, tax & other setup',1000,20000,0)}`,'roiInputs')+
+ pos(710,219,805,`<div class="cashTitle"><b>Cumulative cash flow</b><span id="netAnnual"></span></div>
+ <div id="cashPlot"></div><div id="cashHint"></div>`,'cashRegion')+
+ pos(84,632,1432,`<div><span>3-year costs</span><strong id="roiCost"></strong></div><div><span>3-year net return</span><strong id="roiNet"></strong></div><div><span>3-year ROI</span><strong id="roiPct"></strong></div><div><span>Break-even</span><strong id="roiWhen"></strong></div>`,'roiResult')+
+ pos(85,778,1430,'ROI = net cash savings ÷ total costs. Simple payback starts at go-live and spreads annual costs evenly across months.','roiFine'));
+const roiPanel=$('.roiInputs');
+$('.roiResult').setAttribute('aria-live','polite');
+let avoidedHours=50;
+function cashDiagram(start,annual){
+ const values=[0,1,2,3].map(i=>annual*i-start);
+ const hi=Math.max(0,...values),lo=Math.min(0,...values);
+ const x=i=>90+i*207, y=v=>47+168*(hi-v)/(hi-lo);
+ const z=y(0),col='#f6921e',muted='#d8d1c7';
+ const line=(x1,y1,x2,y2,stroke,attr='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+stroke+'" '+attr+'/>';
+ const label=(a,b,t,c=muted,weight=500)=>'<text x="'+a+'" y="'+b+'" text-anchor="middle" font-family="Poppins, Arial" font-size="20" font-weight="'+weight+'" fill="'+c+'">'+t+'</text>';
+ let g=values.map((v,i)=>line(x(i),34,x(i),235,'#524f49','stroke-dasharray="4 6"')+label(x(i),264,i?'Year '+i:'Go-live')).join('');
+ g+=line(43,z,779,z,'#aaa49b','stroke-dasharray="7 5" stroke-width="2"')+label(18,z+7,'0');
+ const p='M'+x(0)+' '+y(values[0])+' L'+x(3)+' '+y(values[3]);
+ g+='<path d="'+p+' L'+x(3)+' '+z+' H'+x(0)+' Z" fill="'+col+'" opacity=".10"/>'+bez(p,col,5,'class="cashLine" pathLength="1"');
+ if(annual>0&&values[3]>=0){
+  const at=x(start/annual);
+  g+='<circle cx="'+at+'" cy="'+z+'" r="11" fill="#262626" stroke="#fbf8f3" stroke-width="4"/>';
+ }
+ values.forEach((v,i)=>{
+  g+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="7" fill="'+col+'"/>'+label(x(i),y(v)-17,(v<0?'−':'')+money(Math.abs(v)),'#fbf8f3',600)
+ });
+ return svg(805,277,g);
+}
+function refreshReturns(){
+ const {once,annual}=currentPlan;
+ const extra=Number($('#extraInitial').dataset.n),monthly=Number($('#extraMonthly').dataset.n);
+ const start=once+extra, running=annual+monthly*12, gross=avoidedHours*30*12;
+ const net=gross-running, cost=start+3*running, balance=3*gross-cost;
+ const rate=balance*100/cost, month=net>0?Math.ceil(start*12/net):null;
+ const fill=(id,value)=>$('#'+id).textContent=value;
+ $$('[data-hours]',roiPanel).forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.hours===avoidedHours)));
+ for(const el of $$('.spin output',roiPanel)){
+  el.textContent=money(+el.dataset.n);
+  el.previousElementSibling.disabled=+el.dataset.n===0;
+  el.nextElementSibling.disabled=+el.dataset.n===+el.dataset.limit;
+ }
+ fill('grossSaving',money(gross)+'/year');
+ fill('costBase',['Existing server','ABS Lite','ABS Standard'][activeMachine]+' · upfront');
+ fill('roiOnce',money(once));fill('roiFees',money(annual)+'/year');
+ fill('netAnnual',signedRM(net)+'/year after costs');
+ fill('roiCost',money(cost));fill('roiNet',signedRM(balance));
+ fill('roiPct',(rate<0?'−':rate>0?'+':'')+Math.abs(rate).toFixed(1)+'%');
+ fill('roiWhen',month===null?'No payback':month>36?'Over 3 years':'Month '+month);
+ const threshold=Math.ceil(cost/(36*30));
+ fill('cashHint',!avoidedHours?'With no overtime reduction, Finance gains time but saves no cash.':
+   net<=0?'Overtime savings do not cover annual operating costs.':
+   threshold>50?'Even 50 hours a month cannot recover these costs in three years.':
+   'To break even in three years, avoid at least '+threshold+' paid overtime hours a month.');
+ $('#cashPlot').innerHTML=cashDiagram(start,net);
+}
+roiPanel.addEventListener('click',e=>{
+ e.stopPropagation();
+ const button=e.target.closest('button');
+ if(!button)return;
+ if(button.dataset.hours!==undefined)avoidedHours=+button.dataset.hours;
+ else if(button.dataset.by){
+  const el=button.parentElement.querySelector('output');
+  el.dataset.n=Math.min(+el.dataset.limit,Math.max(0,+el.dataset.n+(+button.dataset.by)*(+el.dataset.step)));
+ }
+ refreshReturns();
+});
+refreshReturns();
+
+
 scene('risks','What could go wrong?','cream',2,
  header('Risks &amp; controls','What could go wrong?')+
  pos(84,210,815,[
@@ -763,6 +872,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
    el.classList.toggle('on',step<=beat);
    if(step===beat&&!instant){if(replay)void el.offsetHeight;el.classList.add('fresh')}
  });
+ if(s.key==='returns')refreshReturns();
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
  if(s.key==='memory')room(p);
@@ -818,6 +928,9 @@ addEventListener('keydown',e=>{
  if(registry[idx].key==='budget'){
   if(e.target.matches('input') && (k===' '||k==='space'||k==='spacebar'))return;
   if(['1','2','3'].includes(k)){e.preventDefault();chooseDevice(+k-1);return}
+ }
+ if(registry[idx].key==='returns'&&['1','2','3'].includes(k)){
+  e.preventDefault();avoidedHours=(+k-1)*25;refreshReturns();return
  }
  if(!Object.hasOwn(keys,k))return;
  e.preventDefault();
