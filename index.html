@@ -90,6 +90,27 @@
 .noCash{background:var(--amber);margin:15px -41px -37px;padding:28px 41px;border-radius:0 0 var(--radius) var(--radius)}.noCash h3{font-size:30px}.noCash p{margin:9px 0 0}
 .passChecks{display:grid;gap:26px}.passChecks h3{font-size:31px}.passChecks p{font-size:22px;margin-top:7px}.testPlan h3{font-size:31px;margin:20px 0}.testPlan ol{padding-left:28px;font-size:22px;line-height:1.36}.testPlan li{padding-left:5px;margin-top:16px}.testPlan li::marker{color:var(--amber);font-weight:650}
 
+
+.cover .coverType h1{font-size:125px;line-height:.99}.cover .byline{font-weight:650;font-size:40px}
+.coverNet{scale:.87;transform-origin:left top}.coverNet svg{overflow:visible}.cover .coverNet{animation:none}
+.business h2{margin-top:23px}.companyIntro{margin-top:20px;font-size:25px;color:var(--soft)}
+.friction{margin:29px 0 20px}.friction .row{padding:20px 0;border-top:2px solid var(--mute);gap:21px}.friction h3{font-size:29px}.friction p{color:var(--soft);font-size:22px;margin-top:5px}
+.historyLine{font-size:21px;color:var(--amber);font-weight:550}.business .net svg{width:100%;height:auto}.siteHeading{color:var(--ink);text-align:center}.siteHeading h3{font-size:40px}.siteHeading p{margin-top:4px}.privateLine{display:flex;align-items:center;gap:20px;color:var(--ink);font-size:24px;border-top:2px solid;padding-top:24px}
+.later{margin-top:44px}.later .row{border-top:2px solid var(--border);padding:36px 0}.later .disc{color:var(--ink);background:var(--amber)}
+.priority .cap:before{background:var(--ink)}.priority .reason{margin-top:39px;gap:31px}
+.manual .stub{transform:rotate(-4deg) scale(.9);transform-origin:top center}
+.manualStep{display:flex;align-items:center;gap:30px;border-top:2px solid var(--border);height:133px;padding:12px 22px;transition:background .3s}
+.manualStep h3{font-size:28px}.manualStep p{font-size:22px;margin-top:4px}
+.manual[data-beat="0"] [data-cue="0"],.manual[data-beat="1"] [data-cue="1"],.manual[data-beat="2"] [data-cue="2"],.manual[data-beat="3"] [data-cue="3"]{background:var(--amber);border-radius:16px;border-color:transparent}
+.labourLine{display:flex;justify-content:space-between;align-items:center;padding:26px 36px;min-height:149px;border-top:2px solid var(--mute)}
+.labourLine p{max-width:975px;margin-top:9px;color:var(--soft);font-size:23px}.labourLine strong{font:750 63px/1.15 var(--head);letter-spacing:-.045em}
+.labourLine.recovered{margin-top:18px;border:0;border-radius:22px;background:var(--amber);color:var(--ink);height:183px}.recovered p{color:var(--ink)}.recovered small{display:block;text-align:right;font-size:21px}.labour .small{font-size:20px}
+.processLine{display:grid;grid-template-columns:158px repeat(6,1fr);gap:13px;align-items:center}.processLine h3{font-size:31px}.processLine+.processLine{margin-top:18px}.stageStep{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;height:157px;border:2px solid var(--border);border-radius:16px;padding:13px 6px;text-align:center}.stageStep span{font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.stageStep b{font-size:21px;line-height:1.15;font-weight:600;max-width:150px}.stageStep.middle{background:var(--ink);border-color:var(--ink);color:var(--paper)}.assisted .middle{background:var(--amber);color:var(--ink);border-color:var(--amber)}.stageStep:not(:last-child):after{content:"";position:absolute;top:50%;width:14px;height:2px;right:-15px;background:var(--ink)}
+.animated .stageStep{animation:rise .45s var(--curve) var(--lag,0s) both}.animated .assisted{animation:rise .65s var(--curve) .5s both}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.miniExample{border-top:3px solid var(--ink);padding:15px 0}.miniExample div{display:flex;gap:12px;align-items:center;font-size:23px}.miniExample strong{font:750 34px var(--head);display:block;margin:8px 0;letter-spacing:-.03em}.miniExample p{font-size:20px;line-height:1.4}.approvalIntro{display:flex;align-items:center;gap:25px;padding:26px 32px;background:var(--cream);border-radius:20px}.approvalIntro p{font-size:24px;margin-top:9px}.assist:not([data-beat="0"]) .approvalIntro{display:none}
+.assist[data-beat="1"] .assisted .stageStep:nth-child(3),.assist[data-beat="2"] .assisted .stageStep:nth-child(4),.assist[data-beat="3"] .assisted .stageStep:nth-child(5){box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
+.delivery .compareRow:not(.top){font-size:21px}.delivery .compareRow>div{padding-block:11px}.model .modelSteps{gap:34px}
+
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -147,13 +168,6 @@ function scene(key,title,theme,beats,content){
  registry.push({key,title,theme,beats:Array.from({length:beats},(_,i)=>i+1)});
  $('.deck').insertAdjacentHTML('beforeend',`<section class="slide ${theme} ${key}" data-title="${title}" data-index="${index}" aria-label="${index+1}. ${title}">${content}</section>`)
 }
-scene('cover','The RM100 receipt','sun',1,
- pos(90,68,560,brand())+
- pos(88,226,960,`${cap('AI PRE-SALES ENGINEER &nbsp; / &nbsp; CASE STUDY')}<h1>The RM100<br>receipt<span>.</span></h1><p class="sub">On-site AI for employee expense claims</p>`,'coverType')+
- pos(91,708,760,`<div class="byline">Chiang Chia Yang</div>`)+
- pos(666,467,265,arrowSketch(),'hand')+
- pos(1054,137,430,receipt(true,true),'flyIn')+
- pos(1424,22,116,stars(),'rays'));
 function network(){
  let g='<circle cx="370" cy="314" r="266" stroke="'+ink+'" opacity=".3" stroke-dasharray="4 11" stroke-width="3" fill="none"/>';
  g+=seq(8,i=>{
@@ -162,61 +176,82 @@ function network(){
  });
  return svg(740,630,g+`<circle cx="370" cy="314" r="119" fill="${ink}"/><g transform="translate(340 245)" color="${orange}">${icon('lock',60)}</g><text x="370" y="353" fill="${ivory}" font-size="38" font-weight="700" text-anchor="middle">KL HQ</text>`);
 }
-scene('business','Eight branches, one network','coal',1,
- pos(798,0,802,'','sun','height:100%')+pos(84,68,690,cap('Business context')+big('Eight branches.<br>One <em>private</em><br>network.',73)+
- '<p class="leadP">About 600 staff sell and service products for business customers across Malaysia.</p>'+
- line(icon('lock',42)+'<span>Receipts and employee records must stay on site.</span>')+
- '<p class="small">The 2023 chatbot trial fell short. We still need to find out why.</p>')+
- pos(830,76,740,network(),'net')+pos(838,743,725,'Proposed processing site &nbsp; / &nbsp; Kuala Lumpur HQ','netCap'));
+scene('cover','AI Pre-Sales Engineer Case Study','sun',1,
+ pos(88,70,570,brand())+
+ pos(85,206,1030,'<h1>AI Pre-Sales<br>Engineer<br><span>Case Study</span></h1>','coverType')+
+ pos(92,702,850,'<div class="byline">Chiang Chia Yang</div>')+
+ pos(954,140,740,network(),'coverNet'));
+scene('business','Customer overview','coal',1,
+ pos(1000,0,600,'','sun','height:100%')+
+ pos(84,66,862,cap('Customer overview')+big('Where work slows down',62)+
+ '<p class="companyIntro">Around 600 staff sell and service products for business customers across Malaysia.</p>'+
+ '<div class="friction">'+
+ row('receipt','Finance retypes thousands of documents','Scans and photos of invoices, claims and purchase orders lead to slow entry and frequent errors.',100)+
+ row('book','Staff struggle to find answers','Policies and procedures sit in shared drives, emails and old intranet pages. HR and IT field repeat questions.',230)+
+ row('chat','Customers wait up to two days','Replies vary across email, WhatsApp and web forms.',360)+
+ '</div><div class="historyLine">The 2023 chatbot trial fell short. The cause is still unknown.</div>')+
+ pos(1030,79,540,'<h3>Kuala Lumpur HQ</h3><p>Eight branches</p>','siteHeading')+
+ pos(1030,194,540,network(),'net')+
+ pos(1060,680,480,icon('lock',40)+'<b>Personal and commercial data must stay on site.</b>','privateLine'));
 scene('cases','Where should we start?','cream',2,
- header('Three use cases', 'Where should we start?')+
+ header('Three use cases','Where should we start?')+
  pos(85,229,1430,[
- ['receipt','Document processing','Finance retypes thousands of invoices, claims and purchase orders each month. Errors are common.','Start with claims'],
- ['book','Internal knowledge','HR and IT keep answering the same questions. Policies sit in shared drives, email and old intranet pages.','First, confirm owners and access'],
- ['chat','Customer enquiries','Replies take up to two days and vary across email, WhatsApp and web forms.','First, agree how to escalate']
- ].map(([ic,t,d,tag],i)=>`<div class="caseRow enter" style="--delay:${160*i}ms"><b class="caseL">${String.fromCharCode(65+i)}</b>${icon(ic,50)}<h3>${t}</h3><p>${d}</p></div>`).join(''))+
- pos(85,731,1430,cue(1,icon('next',38)+'<b>First pilot</b> &nbsp; Employee claims give Finance a result it can check against past decisions.','simple')));
-scene('priority','Why claims come first','cream',1,
- pos(0,0,690,'','sun','height:100%')+pos(83,68,575,cap('Why claims come first')+big('A decision we<br>can check.',69)+
- '<div class="reason">'+row('receipt','One process','Follow a receipt from submission to the accounting entry.',120)+row('clock','A measurable result','Time reviews and check how often the reviewer gets the amount right.',240)+row('shield','Limited exposure','Finance signs off every claim and keeps a record of the decision.',360)+'</div>')+
- pos(764,111,770,`<div class="micro">QUALITATIVE COMPARISON &nbsp; / &nbsp; PROPOSED PRIORITY</div>
- <div class="chartLabel">Exposure to errors</div>${svg(750,502,bez('M14 7V480H736M4 18L14 7 24 18M725 469L736 480 725 491',ink,3)+bez('M114 388 Q380 341 589 76',grey,3,'stroke-dasharray="8 14"'))}
- <div class="axisCap">Fixed process <span>Open-ended work</span></div>
- ${pos(65,423,590,'<div class="bubble"></div><b>Document processing<small>First priority</small></b>','plot enter')}
- ${pos(308,296,474,'<div class="bubble"></div><b>Knowledge<br>retrieval</b>','plot mid enter','--delay:330ms')}
- ${pos(430,110,297,'<div class="bubble"></div><b>Customer replies</b>','plot high enter','--delay:660ms')}`,'chart'));
+ ['receipt','Document processing','Extract fields from scans and photos, check them against records and prepare entries for Finance.'],
+ ['book','Internal knowledge','Help staff find current policies and procedures they have permission to read.'],
+ ['chat','Customer enquiries','Route incoming questions and draft replies using approved information and order records.']
+ ].map(([ic,t,d],i)=>'<div class="caseRow enter" style="--delay:'+160*i+'ms"><b class="caseL">'+String.fromCharCode(65+i)+'</b>'+icon(ic,50)+'<h3>'+t+'</h3><p>'+d+'</p></div>').join(''))+
+ pos(85,731,1430,cue(1,icon('next',38)+'<b>First pilot</b> &nbsp; Start with employee expense claims in Finance.','simple')));
+scene('priority','Why claims first?','cream',1,
+ pos(0,0,732,'','sun','height:100%')+
+ pos(84,70,588,cap('First pilot')+big('Why start with<br>claims?',72)+
+ '<div class="reason">'+row('clock','A measurable cost','Each claim takes staff time. We can measure review minutes, corrections and paid overtime.',90)+
+ row('shield','An internal safeguard','Finance sees the evidence and approves the amount before it reaches accounting.',230)+
+ row('ledger','A clear comparison','Past claims let us compare assisted reviews with decisions Finance has already made.',360)+'</div>')+
+ pos(801,82,719,cap('What comes later')+big('Why wait on the other two?',52)+
+ '<div class="later">'+row('book','Internal knowledge','Faster searches save staff time, but the value is spread across teams. Staff need current policies with clear owners and access rules.',220)+
+ row('chat','Customer enquiries','Reliable replies depend on trusted knowledge and order data. A wrong answer can reach a customer, so the first trial stays internal.',380)+'</div>'));
+const actions=['Submit receipt','Read & classify','Check policy & balance','Flag exceptions','Approve or return','Record entry'];
+const symbols=['camera','scan','rules','flag','person','ledger'];
+function stages(assisted){
+ const owners=assisted?['Staff','OCR + AI','Rules','Rules','Finance','Accounting']:['Staff','Finance','Finance','Finance','Finance','Accounting'];
+ return actions.map((t,i)=>'<div style="--lag:'+i*90+'ms" class="stageStep '+(i>0&&i<4?'middle':'')+'"><span>'+owners[i]+'</span>'+icon(symbols[i],34)+'<b>'+t+'</b></div>').join('');
+}
+scene('manual','Current claims workflow','cream',4,
+ header('Current workflow','Who checks the receipt today?','An employee submits a receipt. Finance reads the image and enters the details by hand.')+
+ pos(117,273,430,receipt(true,false),'stub')+
+ pos(620,263,895,[
+ ['scan','Read and classify','A reviewer types the amount and interprets each item.'],
+ ['rules','Check policy and balance','The reviewer looks up the meal limit and the employee’s remaining allowance.'],
+ ['flag','Flag exceptions','Unclear items or excess amounts go back for clarification.'],
+ ['ledger','Approve and record','Finance signs off the eligible amount and enters it in the accounting system.']
+ ].map(([ic,t,d],i)=>cue(i,icon(ic,37)+'<div><h3>'+t+'</h3><p>'+d+'</p></div>','manualStep')).join(''),'manualList'));
+
 const metric=(numval,cap,suffix='')=>`<div class="metric"><strong data-value="${numval}">${numval.toLocaleString('en-US')}</strong>${suffix}<p>${cap}</p></div>`;
 scene('math','The manual workload','cream',5,
- header('Today &nbsp; / &nbsp; Illustrative baseline','What does manual review take?','Assume one receipt per claim. Finance checks the amount, policy and balance by hand.')+
+ header('Current workload &nbsp; / &nbsp; Case assumptions','What does manual review take?','One receipt per claim. The first review takes four minutes, before any corrections.')+
  pos(85,255,1430,`${cue(0,metric(5000,'receipts per month'))}${cue(1,'<i>×</i>'+metric(4,'minutes per claim'),'formula') }${cue(2,'<i>=</i>'+metric(20000,'minutes per month'),'formula')}`,'equation')+
  pos(0,489,1600,`${cue(3,`<div class="sum"><span>≈</span><strong data-value="333">333</strong><div>staff-hours<br>per month</div></div>`)}
- ${cue(4,icon('next',57)+'<div><b>About 42</b><br>eight-hour workdays</div>','equiv')}<div class="underMath">This estimates current work. Time a sample of real claims before estimating savings.</div>`,'sun result')+
+ ${cue(4,icon('next',57)+'<div><b>About 42</b><br>eight-hour workdays</div>','equiv')}<div class="underMath">Workload and cost figures are planning estimates for this case study.</div>`,'sun result')+
  pos(90,547,1420,'<div class="rolls">'+seq(22,i=>`<div class="roll" style="--i:${i}">${icon('receipt',63)}</div>`)+'</div><div class="rollCap">Every receipt adds another round of checks.</div>','rollBox'));
-scene('limit','The RM70 policy limit','sun',4,
- header('Claim 01 &nbsp; / &nbsp; Illustrative meal limit','Would you pay the full RM100?')+
- pos(160,220,430,receipt(false),'stub')+
- pos(733,239,782,`<p class="micro">AMOUNT CLAIMED</p><div class="money">RM100</div>
- ${cue(1,'<div class="marker"></div><div class="limitText">Meal limit &nbsp; RM70</div>','limitLine')}
- <div class="capBar"><div class="okPart"><span>RM70 proposed</span></div><div class="flagPart">RM30 over</div></div>
- ${cue(2,icon('flag',39)+'<div>The system flags RM30 above the limit.<br>Finance checks the receipt and policy.</div>','flagText')}
- ${cue(3,'<b>Finance approves RM70</b>'+icon('check',32),'decision')}
- `,'limitBody')+pos(163,662,445,cue(3,'APPROVED &nbsp; RM70','stamp')) );
-scene('item','What does HKN 1L mean?','coal',4,
- header('Claim 02 &nbsp; / &nbsp; A different policy','What does <em>“HKN 1L”</em> mean?')+
- pos(150,222,430,receipt(true),'stub')+
- pos(713,237,775,`<div class="question">The totals match. This time there’s no meal cap, but the policy excludes alcohol.</div>
- ${cue(1,row('search','Check the merchant’s item list','The sample catalogue confirms that HKN 1L is beer. Without evidence, ask the employee.'))}
- ${cue(2,row('rules','Apply the policy','The RM70 lunch qualifies. Finance can exclude the RM30 drink and reimburse part of the bill.'))}
- ${cue(2,'<button data-action="approve" class="choice">Approve RM70 '+icon('check')+'</button><button data-action="return" class="choice alt">Request details</button>','actions')}
- ${cue(3,'<div class="approvedMsg">Finance records its decision in the test log.</div>','issue')}`,'itemBody')+
- pos(148,665,445,cue(3,'APPROVED &nbsp; RM70','stamp')));
-scene('balance','Catch an over-limit claim','cream',3,
- header('Claim 03 &nbsp; / &nbsp; Sample monthly allowance','Catch the excess before submission','The form checks the employee’s current allowance as soon as they enter a claim.')+
- pos(90,267,1412,`<div class="balanceTop"><div><p class="micro">ALREADY USED</p><h2>RM4,000</h2></div><div><p class="micro">MONTHLY LIMIT</p><h2>RM5,000</h2></div></div>
- <div class="meter"><div class="spent"></div>${cue(1,'','added')}<div class="stop"></div></div>
- <div class="leftOver">RM1,000 available</div>
- ${cue(1,'<div>New claim &nbsp;<b>RM1,200</b></div>','requested')}
- ${cue(2,icon('flag',48)+'<div><h3>RM200 over the limit</h3><p>The employee can correct the amount. Finance rechecks the balance at approval.</p></div>','overwarn')}`,'balanceBody'));
+scene('labour','Monthly labour cost','coal',3,
+ header('Monthly baseline &nbsp; / &nbsp; Planning example','What does that time cost?')+
+ pos(85,224,1430,
+ cue(0,'<div><h3>Routine review</h3><p>20,000 minutes ÷ 60 × RM25 per hour</p></div><strong>RM8,333</strong>','labourLine')+
+ cue(1,'<div><h3>Rework brings the total to RM8,750</h3><p>2% × 5,000 claims = 100 corrections of 10 minutes each.</p></div><strong>+ RM417</strong>','labourLine')+
+ cue(2,'<div><h3>Pilot target · 50 hours back for Finance</h3><p>Saving 3 minutes on 1,000 claims frees 50 hours a month.</p><p>Cash savings depend on lower overtime or other spending.</p></div><div><strong>RM1,250</strong><small>of staff time per month</small></div>','labourLine recovered'),'labourLines')+
+ pos(86,762,1430,'RM4,400 monthly salary ÷ 176 hours = RM25/hour. Rework adds to the four-minute review.','small'));
+const examples=[
+ ['scan','Unclear item','HKN 1L','The merchant’s list confirms the RM30 item is beer. Finance can exclude it under the alcohol policy.'],
+ ['rules','Meal limit','RM30 over','A meal costs RM100 against a cap of RM70. The system shows the policy and proposes RM70 for review.'],
+ ['flag','Monthly balance','RM200 over','A claim for RM1,200 exceeds the remaining RM1,000 allowance. The form flags the excess.']
+];
+scene('assist','Manual and assisted review','cream',4,
+ header('Proposed workflow','What changes for Finance?')+
+ pos(85,215,1430,'<div class="processLine"><h3>Today</h3>'+stages(false)+'</div><div class="processLine assisted"><h3>With AI</h3>'+stages(true)+'</div>','processPair')+
+ pos(85,581,1430,examples.map(([ic,title,result,detail],i)=>cue(i+1,'<div>'+icon(ic,36)+'<b>'+title+'</b></div><strong>'+result+'</strong><p>'+detail+'</p>','miniExample')).join(''),'examples')+
+ pos(85,613,1430,icon('person',48)+'<div><h3>Finance keeps approval.</h3><p>The system prepares the evidence for each decision.</p></div>','approvalIntro'));
+
+
 function flow(){
  const xs=[248,460,686,923,1151,1364], ys=[55,184,184,184,313,442];
  const names=['Submit<br>receipt','Read &amp;<br>classify','Check policy<br>&amp; balance','Flag<br>exceptions','Review<br>claim','Record in<br>test ledger'],icons=['camera','scan','rules','flag','person','ledger'];
@@ -230,6 +265,16 @@ scene('flow','AI prepares, Finance decides','coal',4,
  header('Proposed on-site workflow','AI prepares each claim.<br><em>Finance makes the final call.</em>')+
  pos(71,264,1440,flow(),'lanes')+
  pos(85,779,1430,`<div class="flowDesc"></div>`));
+scene('model','OCR, AI and rules','coal',2,
+ header('Technical choices','How does the system prepare a claim?')+
+ pos(84,225,745,row('scan','OCR reads the image','Optical character recognition (OCR) captures each line of text and its position.',70)+
+ row('cpu','AI interprets the text','A 7B model identifies the merchant, date, total and item categories across different layouts.',240)+
+ row('rules','Rules check the claim','The system checks totals, policy limits and balances. Unclear fields go to Finance with the original image.',410),'modelSteps')+
+ pos(912,210,613,'<div class="comparison">'+cap('Proposed approach')+'<h3>OCR + local AI</h3><p>Four-bit precision reduces the memory needed to run the model on a single workstation.</p>'+
+ cue(1,'<hr>'+cap('Alternative')+'<h3>OCR + fixed templates</h3><p>Templates suit repeat formats. A new merchant layout can require a new template.</p>')+'</div>')+
+ pos(87,739,1430,cue(1,'The pilot compares field accuracy and review time on the same unseen receipts.','modelTest')));
+
+
 const archSteps=[['camera','Intake','Check image quality and straighten scans.'],['db','Storage','Encrypt images, fields and audit logs.'],['scan','Local AI','OCR reads text. A local model extracts fields.'],['rules','Policy rules','Check limits, balances and duplicates.'],['person','Finance','Review evidence and approve or return.'],['ledger','Accounting','Send approved records to a test ledger.']];
 scene('architecture','From branch to ledger','cream',3,
  header('On-site architecture','From branch to ledger','Staff at HQ and eight branches submit photos or PDFs over the company network.')+
@@ -238,17 +283,11 @@ scene('architecture','From branch to ledger','cream',3,
  ${cue(1,icon('db',37)+'<div><b>Internal records</b><br>Policy versions, benefit balances and prior claims</div>','sources')}
  ${cue(2,icon('check',36)+'<div><b>Reviewer sign-off</b><br>Record the name, amount and reason.</div>','log')}`,'boundary')+
  pos(86,770,1440,'No public cloud AI. IT controls access and retention. The pilot makes no live payments.','small'));
-scene('model','Model choices','coal',2,
- header('Technical choices','What should the model do?')+
- pos(84,225,745,`${row('scan','Read the receipt','Local OCR turns a scan into text and records where each line came from.',70)}
- ${row('cpu','Extract the fields','Test a compact 7B model at 4-bit precision for unfamiliar layouts and item descriptions.',240)}
- ${row('rules','Apply fixed rules','Check totals and limits against the policy version. Send uncertain fields to Finance.',410)}`,'modelSteps')+
- pos(912,210,613,`<div class="comparison">${cap('Baseline to beat')}<h3>OCR and templates</h3><p>Simple for consistent receipts. New layouts may need new templates.</p>
- ${cue(1,'<hr>'+cap('Rejected')+'<h3>AI makes the final decision</h3><p>Results can vary, and Finance needs to explain each decision.</p>')} </div>`)+
- pos(87,739,1430,cue(1,'Compare field accuracy and processing time on the same unseen receipts.','modelTest')));
 
 // Each view is one clicker-controlled step within the existing scene numbers.
 const citations={
+ platform:['Phison · AI Data Platform','https://phison.ai/'],
+ hci:['Phison · GPU management','https://phison.ai/hci/'],
  abs:['ABS Lite · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc245k5060ti-mid-tower/p/9B-83-367-002'],
  omen:['Newegg · HP OMEN 45L','https://www.newegg.com/onen-gaming-desktop-pcs-nvidia-geforce-rtx-5060-ti-intel-core-ultra-9-285k-32gb-1tb-ssd-hp-omen-45l-gt22-black/p/3D5-0005-03VX1'],
  family:['NeweggBusiness · PC lineup','https://www.neweggbusiness.com/promotions/server/25-0463/index.html'],
@@ -319,11 +358,11 @@ const vendorView=take(0,'cream vendorTest',
  ${vendorRows.map(([gpu,model,a,b],i)=>`<div class="userLine ${i===2?'focusRun':''}"><div><b>${gpu}</b><small>${model}</small></div>
  <div class="testScale"><i style="width:${a/1.8}%;--delay:${i*150}ms"></i><i style="width:${b/1.8}%;--delay:${210+i*150}ms"></i></div><div class="userOut">${a} → ${b}</div></div>`).join('')}`,'userChart')+
  pos(1005,261,512,`<div class="vendorCard">${cap('H200 × 8 &nbsp; / &nbsp; Llama 3.3 70B')}<h3>20 → 100</h3><p>concurrent users</p><hr><b>7.4 s → 8.3 s</b><p>Time to first token rose by 0.9 seconds at the higher load.</p></div>`,'enter','--delay:680ms')+
- pos(84,707,1432,'The server handled five times as many users. We still need a separate test for receipts per hour.','takeaway')+
+ pos(84,707,1432,'With aiDAPTIV, the same eight GPUs supported five times as many concurrent users in this test.','takeaway')+
  refs('capacity'));
 scene('traffic','Quiet hour vs peak hour','cream',1,
  take(0,'cream',
- header('Capacity test &nbsp; / &nbsp; Illustrative traffic','Can we clear the year-end rush?','Assume the same processing rate of 60 receipts per hour in both tests.')+
+ header('Capacity test &nbsp; / &nbsp; Illustrative traffic','Can we clear the year-end rush?','The same system processes 60 receipts an hour in both scenarios.')+
  pos(80,259,1440,`<svg viewBox="0 0 1440 500" id="fallback"></svg><video playsinline muted preload="auto" aria-label="A queue develops when 100 receipts arrive in one hour and 60 are processed."></video>`,'film')+
  pos(87,784,1430,'A system sized for 100 receipts an hour would use only 20% of that capacity in the quiet hour.','small')));
 
@@ -369,10 +408,12 @@ const partnerView=take(1,'coal partners',
   </tbody></table>`)+
  refs('partner','support'));
 const comparisonTable=take(0,'cream delivery',
- header('Deployment options','Who builds and runs the workflow?','A GPU can run the model on site. Who connects it to accounting and supports Finance after launch?')+
- pos(81,253,1438,`<div class="compareRow top"><div></div><div>In-house build <small>IT team and software partner</small></div><div>Phison AI Data Platform<small>Proposed scope &nbsp; / &nbsp; Subject to agreement</small></div></div>
- ${[['Workflow','Your team or partner builds the application and review screen.','On-site engineers build the review screen with Finance.'],['Integration','IT connects policy, benefit records and accounting.','Engineers connect the records and test imports with IT.'],['Support','IT owns operations and arranges vendor support.','IT monitors the queue. Engineers train staff and handle agreed escalations.']].map(([a,b,c],i)=>`<div class="compareRow enter" style="--delay:${200+i*220}ms"><div>${a}</div><div>${b}</div><div>${c}</div></div>`).join('')}`,'comparisonTable')+
- pos(86,770,1435,'A local team can help with setup, integration and ongoing support. Agree on the scope with MaiStorage.','small'));
+ header('Deployment options','Who builds and runs the workflow?','Both options keep claims on site. The difference is who integrates the system and manages capacity.')+
+ pos(81,253,1438,'<div class="compareRow top"><div></div><div>In-house build <small>Internal team and software partner</small></div><div>Phison AI Data Platform<small>MaiStorage and Phison</small></div></div>'+
+ [['Integration','Your team connects the claim application to storage, GPUs and accounting.','One platform combines compute, storage and AI services. Engineers connect the claims workflow to accounting.'],['GPU management','Your team sets up GPU allocation and monitoring across applications.','A single console lets administrators share GPUs across workloads and track usage.'],['Setup cost','The project budget covers integration, configuration and ongoing maintenance.','Built-in management tools can reduce setup work. The total also depends on licensing and support.']].map(([a,b,c],i)=>'<div class="compareRow enter" style="--delay:'+(200+i*220)+'ms"><div>'+a+'</div><div>'+b+'</div><div>'+c+'</div></div>').join(''),'comparisonTable')+
+ refs('platform','hci'));
+
+
 const priceView=take(3,'coal pricingView',
  header('Year-one budget &nbsp; / &nbsp; Planning estimate','What would the full rollout cost?')+
  pos(86,223,657,`<div class="rateList">${cap('Phison’s pricing model')}
@@ -533,7 +574,7 @@ const pages=$$('.deck > .slide'),total=pages.length,all=[];
 registry.forEach((s,n)=>s.beats.forEach((v,b)=>all.push([n,b])));
 const stage=$('.stage'), root=document.documentElement, deck=$('.deck'), film=$('.film'), video=$('video'), fallback=$('#fallback');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let idx=-1,beat=0,frame=0,paused=false,ended=false,clipT=0,clipLast=0,vectorFilm=false,returned=false,cursor=0,instant=false;
+let idx=-1,beat=0,frame=0,paused=false,ended=false,clipT=0,clipLast=0,vectorFilm=false,cursor=0,instant=false;
 const ctrl=(id,ic,label,extra='')=>`<button id="${id}" aria-label="${label}" title="${label}" class="${extra}">${icon(ic,26)}</button>`;
 function scale(){root.style.setProperty('--scale',Math.min(innerWidth/1600,innerHeight/900))}
 scale();addEventListener('resize',scale);
@@ -640,7 +681,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
  n=Math.max(0,Math.min(total-1,n));b=Math.max(0,Math.min(b,registry[n].beats.length-1));
  const changed=idx!==n,oldPage=pages[idx];cancelAnimationFrame(frame);video.pause();
  if(changed&&oldPage)oldPage.classList.remove('is-active','animated');
- idx=n;beat=b;cursor=all.findIndex(x=>x[0]===idx&&x[1]===beat);returned=!!choice&&registry[idx].key==='item'&&beat===3;
+ idx=n;beat=b;cursor=all.findIndex(x=>x[0]===idx&&x[1]===beat);
  const p=pages[n],s=registry[n];instant=skip||(reduced&&!replay);
  stage.classList.toggle('still',instant);
  if(replay&&beat===0){p.classList.remove('animated','is-active');void p.offsetWidth}
@@ -656,11 +697,6 @@ function show(n,b=0,skip=false,choice=false,replay=false){
    el.classList.toggle('on',step<=beat);
    if(step===beat&&!instant){if(replay)void el.offsetHeight;el.classList.add('fresh')}
  });
- if(s.key==='item'){
-  p.classList.toggle('returned',returned);
-  $('.stamp',p).textContent=returned?'DETAILS REQUESTED':'APPROVED   RM70';
-  $('.approvedMsg',p).textContent=returned?'Returned to the employee. No entry goes to accounting.':'Finance records its RM70 decision in the test log.';
- }
  if(s.key==='economics'&&b===0)tween(1300,t=>$('.saved strong',p).textContent=Math.round(50*smooth(t)));
  if(s.key==='math')math(p);
  if(s.key==='flow')route(p);
@@ -671,7 +707,7 @@ function show(n,b=0,skip=false,choice=false,replay=false){
 }
 function move(c){if(c>=0&&c<all.length)show(...all[c],c<cursor)}
 function next(){if(cursor===all.length-1)show(0);else move(cursor+1)}
-function replayCue(){show(idx,beat,false,returned,true)}
+function replayCue(){show(idx,beat,false,false,true)}
 function fromHash(){
  // Preserve bookmarks to the budget after it moved into the hardware section.
  if(location.hash==='#/17/4')return show(15,3);
@@ -691,7 +727,7 @@ function fullscreen(){if(!document.fullscreenElement)root.requestFullscreen?.().
    if(handlers[el.id])handlers[el.id]();
    else if(el.hasAttribute('data-page')){closeOverlays();show(+el.dataset.page)}
    else if(el.hasAttribute('data-step'))show(idx,+el.dataset.step);
-   else if(el.dataset.action)show(idx,3,false,el.dataset.action==='return');
+
    return
   }
   if(e.target.closest('.overlay')){if(e.target.classList.contains('overlay'))closeOverlays();return}
