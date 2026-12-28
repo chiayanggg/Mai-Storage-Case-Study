@@ -170,10 +170,13 @@
 .animated .liteTrack i{animation:sweep 1.1s var(--curve) .25s both}
 .animated .liteTrack b{animation:rise .34s var(--curve) 1.2s both}
 .liteDates{margin-top:19px;font-size:22px;font-weight:600}
-.liteGain{margin-top:72px;font-size:31px;line-height:1.45;letter-spacing:-.025em}
-.liteGain strong{font:750 46px var(--head);letter-spacing:-.045em}
+.liteGain{margin-top:46px;font-size:31px;line-height:1.45;letter-spacing:-.025em}
+.liteGain strong,.liteOngoing strong{font:750 46px var(--head);letter-spacing:-.045em}
 .liteGain b{font-weight:600}
 
+
+.liteOngoing{margin-top:32px;padding-top:24px;border-top:2px solid #26262666;font-size:27px;letter-spacing:-.025em}
+.liteOngoing p{font-size:22px;line-height:1.4;margin-top:8px;letter-spacing:0}
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
@@ -573,10 +576,11 @@ scene('returns','ABS Lite payback','coal',1,
  liteLine('Annual net savings',money(liteCase.annual),money(liteCase.gross)+' in overtime savings minus '+money(liteCase.running)+' for support, power, cooling and repairs.',310)+
  liteLine('Target correction rate','2% → 1%','50 fewer corrections per month across 5,000 claims.',520),'liteLines')+
  pos(967,0,633,'','sun','height:100%')+
- pos(1015,164,537,cap('Estimated break-even')+
+ pos(1015,104,537,cap('Estimated break-even')+
  '<h3>Month <b>'+liteCase.month+'</b></h3>'+
  '<div class="liteTrack" aria-hidden="true"><i></i><b></b></div><div class="liteDates"><span>Go-live</span><span>Year 3</span></div>'+
- '<div class="liteGain enter" style="--delay:1250ms"><strong>'+money(liteCase.gain)+'</strong> net gain<br>after three years <b>('+liteCase.roi+'% ROI)</b></div>','litePayoff sun','--payback:'+(100*liteCase.upfront/(3*liteCase.annual))+'%')+
+ '<div class="liteGain enter" style="--delay:1250ms"><strong>'+money(liteCase.gain)+'</strong> total net gain<br>after 3 years <b>('+liteCase.roi+'% ROI)</b></div>'+
+ '<div class="liteOngoing enter" style="--delay:1950ms"><strong>'+money(liteCase.annual/12)+'</strong> a month in net savings<p>From year 4 onward, if overtime savings continue and costs stay the same.</p></div>','litePayoff sun','--payback:'+(100*liteCase.upfront/(3*liteCase.annual))+'%')+
  pos(85,750,830,'Assumes 50 fewer paid overtime hours a month at RM30/hour.','liteBasis'));
 
 
