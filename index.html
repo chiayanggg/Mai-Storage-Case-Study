@@ -181,6 +181,29 @@
 
 .liteOngoing{margin-top:32px;padding-top:24px;border-top:2px solid #26262666;font-size:27px;letter-spacing:-.025em}
 .liteOngoing p{font-size:22px;line-height:1.4;margin-top:8px;letter-spacing:0}
+
+.drivePair{display:grid;grid-template-columns:1fr 1fr;gap:112px}
+.drivePair:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--border)}
+.driveHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}
+.driveHead h3{font-size:36px}.driveHead b{font:750 39px/1 var(--head);letter-spacing:-.04em}
+.driveRole svg{display:block;width:100%;height:auto}
+.driveRole p{font-size:24px;line-height:1.42;margin-top:23px}
+.cacheTrial{background:var(--ink);color:var(--paper);border-radius:18px;display:flex;gap:36px;align-items:center;padding:27px 37px}
+.cacheTrial b{color:var(--amber);font:730 30px var(--head);letter-spacing:-.02em;white-space:nowrap}
+.cacheTrial p{border-left:1px solid #777;padding-left:36px;font-size:23px}
+.animated .writePulse{transform-origin:left;transform-box:fill-box;animation:writeFlash .86s ease-in-out calc(.68s + var(--lag)) 3}
+@keyframes writeFlash{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.15)}}
+.platform .component{height:137px}.platform .component p{font-size:22px;margin-top:6px}
+.proOption{font-size:21px;line-height:1.36;border-top:1px solid #6d6965;padding-top:14px;color:var(--soft)}
+.proOption b{color:var(--tan);font-weight:600}
+.risks .riskRows .row{padding:11px 0}
+.risks .riskRows .row p{font-size:20px}
+.deployment .serviceStep h3{font-size:35px}
+.deployment .serviceStep p{font-size:22px}
+.options .specs .lede{font-size:23px;margin-top:14px}
+.options .specs .deviceHead{height:117px}
+.options .specs .deviceHead svg{max-height:115px}
+
 </style></head>
 <body><main class="stage"><div class="deck"></div></main><script>
 // Time saved is counted once, only when it actually displaces paid hours.
@@ -381,7 +404,10 @@ const citations={
  cache:['Phison · cache server','https://phison.ai/cache-server/'],
  standard:['Standard · US listing','https://www.neweggbusiness.com/abs-ai-tpc-aitpc265kf5070ti-micro-tower/p/9B-83-367-001'],
  perf:['llama.cpp · CUDA scoreboard, Flash Attention off','https://github.com/ggml-org/llama.cpp/discussions/15013'],
- support:['MaiStorage · aiDAPTIV+ support','https://www.maistorage.com/aidaptiv/'],
+ support:['MaiStorage · Support','https://www.maistorage.com/aidaptiv-plus-support/'],
+ maiAI:['MaiStorage · aiDAPTIV+','https://www.maistorage.com/aidaptiv/'],
+ maiHome:['MaiStorage · Phison Group','https://www.maistorage.com/'],
+ maiEnt:['Enterprise SSDs','https://www.maistorage.com/enterprise/'],
  partner:['MaiStorage · Malaysia','https://www.maistorage.com/about/'],
  pricing:['Phison · platform pricing','https://www.phison.ai/pricing/'],
  capacity:['Phison · server tests','https://www.phison.ai/gpu-server/'],
@@ -404,14 +430,14 @@ const device=(art,title,model,price,items)=>`<article class="device enter"><div 
  <div class="devicePrice">US$${price}</div><div class="priceKind">US reference price</div>
  <div class="deviceSpecs">${items.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div></article>`;
 const specView=take(0,'cream specs',
- header('ABS AI Training PC &nbsp; / &nbsp; US price references','What changes if we upgrade from Lite?')+
- pos(84,187,1432,
+ header('ABS AI Training PC &nbsp; / &nbsp; US price references','What changes if we upgrade from Lite?','First, check whether the existing server can run the pilot. If a new PC is needed, start with Lite.')+
+ pos(84,226,1432,
  device(towerArt(orange),'Lite','AITPC245K5060TI · Phison aiDAPTIV+','3,499',[
  ['CPU and GPU','Core Ultra 5 245K + RTX 5060 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','1 TB NVMe + 320 GB AI100E cache']])+
  device(towerArt(orange,true),'Standard','AITPC265KF5070TI · Phison aiDAPTIV+','4,499.99',[
  ['CPU and GPU','Core Ultra 7 265KF + RTX 5070 Ti'],['Memory','16 GB VRAM + 32 GB system RAM'],['Storage','2 TB NVMe + 320 GB AI100E cache']]),'devices')+
- pos(84,659,1432,'<strong>Standard +US$1,001</strong><span>Start with Lite. Both have 16 GB of VRAM. Test the 100-receipt peak before paying more for Standard.</span>','gapResult enter')+
- refs('abs','standard'));
+ pos(84,659,1432,'<strong>Standard +US$1,001</strong><span>Both have 16 GB of VRAM. Test Lite at 100 receipts an hour before upgrading.</span>','gapResult enter')+
+ refs('abs','standard','maiAI'));
 const benchData=[['RTX 5060 Ti','Lite · 16 GB VRAM',90.94],['RTX 5070 Ti','Standard · 16 GB VRAM',176.85]];
 const benchView=take(1,'coal inference',
  header('Published benchmark &nbsp; / &nbsp; GPU text generation','How much faster is the RTX 5070 Ti?','The llama.cpp community used the same 4-bit Llama 2 7B model and generated 128 tokens per run.')+
@@ -450,14 +476,15 @@ function platformStack(){
  }).join(''));
 }
 scene('platform','Phison AI Data Platform','coal',1,
- header('On-site solution','Phison AI Data Platform','MaiStorage deploys the platform on site so claims and financial records stay on your network.')+
+ header('On-site solution','Phison AI Data Platform','MaiStorage runs the claims workflow on site. Your financial records stay on your network.')+
  pos(83,252,678,platformStack(),'stackArt')+
  pos(760,267,750,[
  ['Wren AI','Optional reporting','Finance can ask, “Which branches flagged the most duplicate claims this month?”'],
- ['Phison HCI','Resource management','IT can monitor storage and share GPUs across applications from a single console.'],
- ['aiDAPTIV','AI memory','When GPU memory fills, the software can move less active model data to RAM and a dedicated SSD.']
+ ['Phison HCI','Optional GPU management','IT can monitor storage and share GPUs across applications from a single console.'],
+ ['aiDAPTIV','AI memory','The middleware moves eligible model data between GPU memory, system RAM and a dedicated cache SSD.']
  ].map(([name,role,detail],i)=>'<div class="component enter" style="--delay:'+(2-i)*160+'ms"><div><h3>'+name+'</h3><span>'+role+'</span></div><p>'+detail+'</p></div>').join(''),'componentList')+
- refs('platform','hci','tiers','pricing'));
+ pos(760,673,756,'<b>aiDAPTIV+ Pro Suite</b> &nbsp; Later, use reviewed examples to fine-tune and validate a local model if extraction errors persist.','proOption enter','--delay:670ms')+
+ refs('platform','hci','maiAI','support'));
 
 
 scene('traffic','Quiet, normal and peak hours','cream',1,
@@ -483,6 +510,33 @@ scene('memory','The 100-seat room','coal',5,
  pos(85,692,1430,'<h3></h3><p></p>','explainRoom')+
  refs('tiers','abs','kv','flash')+pos(917,781,594,'One seat represents a piece of model state.','method'));
 
+// Schematic of the two separate storage roles in the ABS Lite example.
+function driveBoard(cache){
+ const accent=cache?orange:'#c6c0b5', trace=cache?'#ac733b':'#716e68';
+ const chips=[87,217,347].map((x,i)=>
+  '<g transform="translate('+x+' 24)"><rect width="109" height="94" rx="6" fill="#202020" stroke="#67645e" stroke-width="2"/>'+
+  '<path d="M12 14h51M12 21h35" stroke="#6d6a64" stroke-width="3"/>'+
+  '<circle cx="96" cy="81" r="3" fill="'+accent+'"/>'+
+  (cache?'<rect class="writePulse" style="--lag:'+(i*.13)+'s" x="13" y="57" width="83" height="11" rx="2" fill="'+orange+'"/>':
+  '<path d="M13 57h70M13 65h46" stroke="'+accent+'" stroke-width="4"/>')+'</g>').join('');
+ return svg(635,145,'<path d="M8 6H593V136H8Q3 136 3 131V88a17 17 0 0 0 0-34V11Q3 6 8 6Z" fill="#393938" stroke="#242424" stroke-width="4"/>'+
+ '<path d="M3 50a21 21 0 0 1 0 42" fill="none" stroke="#d9b371" stroke-width="6"/>'+
+ seq(12,i=>'<path d="M595 '+(13+i*10.5)+'h32" stroke="#cb944a" stroke-width="7"/>')+
+ seq(4,i=>'<path d="M41 '+(37+i*15)+'l18 -'+(17+i*3)+'H479l24 24h86M41 '+(100-i*9)+'l21 '+(25+i*3)+'H466l26 -21h97" stroke="'+trace+'" stroke-width="1.8" fill="none"/>')+
+ seq(5,i=>'<rect x="39" y="'+(30+i*17)+'" width="22" height="9" rx="2" fill="#c7b190"/>')+
+ chips+'<rect x="488" y="27" width="84" height="87" rx="5" fill="'+accent+'"/>'+
+ seq(4,i=>'<path d="M508 '+(49+i*14)+'h44" stroke="#242424" stroke-width="6"/>'));
+}
+const drivePair=(cache,heading,detail)=>'<article class="driveRole enter" style="--delay:'+(cache?420:90)+'ms"><div class="driveHead"><h3>'+heading+'</h3><b>'+(cache?'320 GB':'1 TB')+'</b></div>'+driveBoard(cache)+'<p>'+detail+'</p></article>';
+scene('dedicated','Dedicated AI cache','cream',1,
+ header('ABS Lite &nbsp; / &nbsp; Storage and AI memory','Why use a dedicated AI cache?')+
+ pos(84,226,1432,
+ drivePair(false,'File storage','The main SSD stores the application, receipt images and audit records. Finance can retrieve an approved claim later.')+
+ drivePair(true,'AI100E cache','aiDAPTIV middleware moves model data in and out as needed. High-endurance flash handles repeated writes during processing.'),'drivePair')+
+ pos(84,620,1432,'<b>Peak-hour test</b><p>Run the same 100 receipts with the cache off and on. Compare GPU memory use, receipts per hour and waiting time.</p>','cacheTrial enter','--delay:950ms')+
+ refs('abs','flash','maiAI'));
+
+
 const acceptanceView=take(0,'cream acceptance',
  header('Pilot success criteria','How will we know the pilot worked?','Finance compares the two workflows on the same unseen receipts, including corrections.')+
  pos(85,268,818,`<div class="passChecks">
@@ -497,14 +551,14 @@ const acceptanceView=take(0,'cream acceptance',
 
 scene('serverTest','Phison’s H200 benchmark','cream',1,vendorView);
 scene('deployment','MaiStorage in Malaysia','cream',1,
- header('Local delivery &amp; support','What can MaiStorage provide?','Our team in Malaysia supports the pilot from the first hardware check through day-to-day operation.')+
+ header('Local delivery &amp; support','What can MaiStorage provide?','MaiStorage is part of the Phison Group. Our team in Puchong helps develop aiDAPTIV+.')+
  pos(85,273,1430,[
- ['server','Assess the site','We check the current server, GPU and storage to see whether an aiDAPTIV upgrade fits or a new workstation makes sense.'],
- ['receipt','Run the pilot','We configure the on-site workflow, connect the accounting sandbox and test it with one branch’s receipts.'],
- ['person','Support the team','We train reviewers and coordinate troubleshooting with Phison engineers when specialist support is needed.']
+ ['server','Check your hardware','We check your GPU, storage and software for compatibility. If your server fits, we can reuse it.'],
+ ['receipt','Tailor the pilot','We tailor storage to your workload and test claims from one branch in the accounting sandbox.'],
+ ['person','Local support','Our Malaysian team trains reviewers, investigates incidents and brings in Phison engineers for specialist support.']
  ].map(([ic,title,detail],i)=>'<article class="serviceStep enter" style="--delay:'+i*240+'ms"><div>'+chip(ic,40)+'<b>0'+(i+1)+'</b></div><h3>'+title+'</h3><p>'+detail+'</p></article>').join(''),'serviceSteps')+
- pos(85,632,1430,'<b>If the queue grows</b><span>MaiStorage checks where claims are slowing down, coordinates the fix and keeps your team updated.</span>','supportCase enter','--delay:780ms')+
- refs('partner','support','upgrade'));
+ pos(85,632,1430,'<b>If the queue grows</b><span>We trace delays through OCR, GPU processing and storage before recommending an upgrade.</span>','supportCase enter','--delay:780ms')+
+ refs('maiHome','partner','maiEnt','support'));
 
 
 scene('options','ABS workstations and benchmark','cream',2,specView+benchView);
@@ -622,6 +676,7 @@ scene('risks','What could go wrong?','cream',2,
  ['scan','Unreadable photos','Ask for another photo or switch to manual review.'],
  ['flag','Incorrect amounts','Show the source line and log reviewer corrections.'],
  ['ledger','Failed imports','Test in a sandbox. Check for duplicates before retrying.'],
+ ['server','Hardware compatibility','Test the GPU, drivers and cache on site before rollout.'],
  ['person','Low adoption','Train branch staff and observe a real review.'],
  ['scale','Cost overruns','Agree scope and review costs at each phase.']
  ].map(([i,t,d],j)=>row(i,t,d,j*140)).join(''),'riskRows')+
@@ -675,9 +730,9 @@ function showRush(svg,t){
 
 const roomsText=[
  ['40 seats in use','GPU memory holds active model weights and context. The GPU does the calculations for the current receipt.'],
- ['All 100 seats taken','The model stores earlier calculations in a key/value (KV) cache. White seats represent less active context.'],
+ ['All 100 seats taken','White seats show less active model data. New requests may have to wait if GPU memory fills.'],
  ['Stage in RAM','aiDAPTIV middleware moves eligible context to system RAM for temporary storage. That frees 20 seats here.'],
- ['Retain on flash','A dedicated high-endurance SSD holds less active KV cache. It is designed for repeated reads and writes.'],
+ ['Retain on flash','The middleware can keep less active context on a high-endurance SSD until the model needs it.'],
  ['Bring it back','The middleware can stage data in RAM before the GPU needs it. Frequent transfers can add delay.']
 ];
 function room(p){
